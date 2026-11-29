@@ -35,9 +35,9 @@
       },
       "branch": "master",
       "submodules": true,
-      "revision": "6e25a5e7af5a05e5729e7abc5bf1184df9242e2a",
+      "revision": "85ff3014ee30d10050d23d051c27122701b31acc",
       "url": null,
-      "hash": "sha256-DAhuHCEMaR4ShbhfOv45mf8+oYZJZRX9RgAyz/v3Y9o="
+      "hash": "sha256-3kyQ8NTt1C8RfKVKLOG+Go2FZnbvSjKclqJtxj25k7E="
     },
     "dxvk-gplasync": {
       "type": "Git",
@@ -74,9 +74,9 @@
       },
       "branch": "master",
       "submodules": false,
-      "revision": "1e930a35932760947374b9d6404562ad6a47a6c3",
-      "url": "https://github.com/wwmm/easyeffects/archive/1e930a35932760947374b9d6404562ad6a47a6c3.tar.gz",
-      "hash": "sha256-Zr2ZQGAci20vUEsY36l90+61nCL0G0E2DWSrxcYY51w="
+      "revision": "a5bb85c9580e71f91736740b6b3eb0bb64ec774d",
+      "url": "https://github.com/wwmm/easyeffects/archive/a5bb85c9580e71f91736740b6b3eb0bb64ec774d.tar.gz",
+      "hash": "sha256-WNShDBjcsu+rhvBtw/vT8LpXS2QhuXFmgaWt9D/pds4="
     },
     "gallery-dl": {
       "type": "Git",
@@ -88,9 +88,9 @@
       },
       "branch": "master",
       "submodules": false,
-      "revision": "1be242348f6d8598ce5c7eb5bb4456d6793c5e3e",
-      "url": "https://codeberg.org/mikf/gallery-dl/archive/1be242348f6d8598ce5c7eb5bb4456d6793c5e3e.tar.gz",
-      "hash": "sha256-i5Pmm7uJMUvAq1oo2hk0GRkmezp+zhNE13U9RfRs01E="
+      "revision": "38a062a41ab8a797216d15fc092e0ecb276ec7cb",
+      "url": "https://codeberg.org/mikf/gallery-dl/archive/38a062a41ab8a797216d15fc092e0ecb276ec7cb.tar.gz",
+      "hash": "sha256-rGG2R91Ex0Oin7Gwp8fVqggwy910af1EjurRKrFhAXM="
     },
     "gallery-dl-stable": {
       "type": "GitRelease",
@@ -118,9 +118,9 @@
       },
       "branch": "master",
       "submodules": false,
-      "revision": "d0ae015271d6659afe65357449437ea0f1f462bc",
-      "url": "https://github.com/garglk/garglk/archive/d0ae015271d6659afe65357449437ea0f1f462bc.tar.gz",
-      "hash": "sha256-jRrDXmzad1oGX+BlFZe/ehtyoqnXP7Q3Q6PyP9SbQ4o="
+      "revision": "b78fb00393ede1ae616ee79f4fc31cda7f862e4d",
+      "url": "https://github.com/garglk/garglk/archive/b78fb00393ede1ae616ee79f4fc31cda7f862e4d.tar.gz",
+      "hash": "sha256-OCfu9XdACJk/zWWabwZXMmsU0J0MvehYAzr3ujo3IEg="
     },
     "getopts.fish": {
       "type": "Git",
@@ -186,9 +186,9 @@
       },
       "branch": "master",
       "submodules": false,
-      "revision": "1eab28e7b5adab874dbe3dc5bb3883ec34be3d94",
-      "url": "https://github.com/mpv-player/mpv/archive/1eab28e7b5adab874dbe3dc5bb3883ec34be3d94.tar.gz",
-      "hash": "sha256-GcNpIMkerpPFu70aOlnauYOwO2QqIIajLB5fBxuM6no="
+      "revision": "33b4c0511245924df90071f9302c4eb74b0282f8",
+      "url": "https://github.com/mpv-player/mpv/archive/33b4c0511245924df90071f9302c4eb74b0282f8.tar.gz",
+      "hash": "sha256-A8CKsOzQVIUxur5paw8bQJg1mo3dFWNC5BQlM97iuPI="
     },
     "npins": {
       "type": "GitRelease",
@@ -215,9 +215,9 @@
       },
       "branch": "dev",
       "submodules": false,
-      "revision": "40ff0e3d91a5cd4ea1796b989d9f16815e76d02d",
-      "url": "https://github.com/nagadomi/nunif/archive/40ff0e3d91a5cd4ea1796b989d9f16815e76d02d.tar.gz",
-      "hash": "sha256-Hp5pOpEbwXT9d/OCSRu1xZV/4hS5lv5NdmvmFlUsYro="
+      "revision": "210578f122559672cd28f97b718f67cb883ed753",
+      "url": "https://github.com/nagadomi/nunif/archive/210578f122559672cd28f97b718f67cb883ed753.tar.gz",
+      "hash": "sha256-y79STD/R+Cj9aDJaS6/NdLjwN9oh93fi8+fLNFWNG1k="
     },
     "obs": {
       "type": "Git",
@@ -241,9 +241,9 @@
       },
       "branch": "main",
       "submodules": false,
-      "revision": "d177d33197099dbeb5ccd430923de39fb941ea19",
-      "url": "https://github.com/royshil/obs-backgroundremoval/archive/d177d33197099dbeb5ccd430923de39fb941ea19.tar.gz",
-      "hash": "sha256-1NEn/wZ3BnCK88cKb2tHYHTD7b7HipHRcpCK3uUvSQc="
+      "revision": "d348b948e9dc54572fcbe9b992a0ce473eab008b",
+      "url": "https://github.com/royshil/obs-backgroundremoval/archive/d348b948e9dc54572fcbe9b992a0ce473eab008b.tar.gz",
+      "hash": "sha256-3yP4b8GHCE+oNFc6567pJpyQo/Hksmy908/sOCd7KWc="
     },
     "obs-image-reaction": {
       "type": "Git",
