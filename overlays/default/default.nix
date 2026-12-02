@@ -32,10 +32,23 @@ in
           config = builtins.removeAttrs final.config ["_module"] // {cudaSupport = false;};
         }
       else prev;
+    fast = import evalPins.nixpkgs-fast {
+      inherit (final.stdenv.hostPlatform) system;
+      config.allowUnfree = true;
+    };
   in {
     # Firefox/Thunderbird only use onnxruntime for local ML features (translations etc.), and
     # with cudaSupport its CUDA/OpenVINO chain changes every hash, forcing a source build.
     inherit (pkgsNoCuda) firefox-unwrapped thunderbird-unwrapped;
+
+    inherit
+      (fast)
+      _1password-cli
+      _1password-gui
+      brave
+      tailscale
+      thunderbird-bin
+      ;
 
     alvr =
       prev.alvr.overrideAttrs

@@ -190,6 +190,19 @@
       "url": "https://github.com/mpv-player/mpv/archive/6a981983120a7008d206bfd754837749ab8ea128.tar.gz",
       "hash": "sha256-vmTwAtdkSGUIpGn4u3Tb6olM7irH/lK5+VRLd6+E1u4="
     },
+    "nixpkgs-fast": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "NixOS",
+        "repo": "nixpkgs"
+      },
+      "branch": "master",
+      "submodules": false,
+      "revision": "c01398fd405d4e3c2e20f6dfc3ca6ee0fa4ec431",
+      "url": "https://github.com/NixOS/nixpkgs/archive/c01398fd405d4e3c2e20f6dfc3ca6ee0fa4ec431.tar.gz",
+      "hash": "sha256-qVi6+l0ciVKprDvuwZ/Tpbv4vH0cd8Zki4/Fwt339VM="
+    },
     "npins": {
       "type": "GitRelease",
       "repository": {
