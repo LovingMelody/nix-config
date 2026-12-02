@@ -217,7 +217,8 @@
       "submodules": false,
       "revision": "93383593503d7001c59a36eb3f97186a1f56a57c",
       "url": "https://github.com/nagadomi/nunif/archive/93383593503d7001c59a36eb3f97186a1f56a57c.tar.gz",
-      "hash": "sha256-cbX6Rf5tc42y8Wp2RBSxfjL++LVtw1+ANP0+vOIVVFc="
+      "hash": "sha256-cbX6Rf5tc42y8Wp2RBSxfjL++LVtw1+ANP0+vOIVVFc=",
+      "frozen": true
     },
     "obs": {
       "type": "Git",
