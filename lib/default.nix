@@ -31,7 +31,7 @@ in rec {
     # Apply every patch but those listed in blacklist.
     blacklistPatches = package: blacklist:
       package.overrideAttrs (o: {
-        patches = builtins.filter (patch: !(lib.elem (builtins.baseNameOf patch) blacklist)) (o.patches or []);
+        patches = builtins.filter (patch: !(lib.elem (patch.name or (builtins.baseNameOf patch)) blacklist)) (o.patches or []);
       });
   };
   # Catppuccin ports that catppuccin/nix (and our styles) read during evaluation.

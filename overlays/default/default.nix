@@ -58,8 +58,9 @@ in
         src = evalPins.gargoyle;
         version = builtins.replaceStrings ["\n"] [""] "${builtins.readFile (evalPins.gargoyle + "/VERSION")}-${shortRev evalPins.gargoyle.revision}";
       }) [
-        "macos-qt-datadir.patch"
+        "c47fed652273b4bf24a8443639883855bbc8a97d.patch"
         "plus-cve-2026-131873-131874.patch"
+        "ftbfs_gcc14.patch"
       ];
     gallery-dl = pinnedOverlay prev.gallery-dl pins.gallery-dl-stable null;
     gallery-dl-unstable = pinnedOverlay final.gallery-dl pins.gallery-dl null;
