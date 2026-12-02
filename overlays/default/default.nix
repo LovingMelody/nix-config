@@ -63,6 +63,7 @@ in
       ];
     gallery-dl = pinnedOverlay prev.gallery-dl pins.gallery-dl-stable null;
     gallery-dl-unstable = pinnedOverlay final.gallery-dl pins.gallery-dl null;
+    yt-dlp = pinnedOverlay prev.yt-dlp pins.yt-dlp pins.yt-dlp.version;
 
     inherit
       (nix-reshade.system.packages.${final.stdenv.hostPlatform.system})
