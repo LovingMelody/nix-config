@@ -162,6 +162,8 @@
           }).config.output;
 
         installer-iso = self.nixosConfigurations.installer.config.system.build.images.iso-installer;
+
+        _nix-ci-promote-task = pkgs.callPackage ./packages/_nix-ci-promote-task {};
       }
       # Heavy builds as their own ci jobs
       # These build against Snow for now since Snow & Vulpix follow the same

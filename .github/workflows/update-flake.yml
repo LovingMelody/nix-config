@@ -1,24 +1,34 @@
 name: Update Flake
 on:
   schedule:
-    - cron: "0 0 * * 0" # Weekly Update
+    - cron: "0 0 1,15 * *" # Everything, nixpkgs bumps rebuild cuda
+    - cron: "0 6 * * *" # Daily, skips nixpkgs
   workflow_dispatch:
+    inputs:
+      fast:
+        description: Skip nixpkgs
+        type: boolean
+        default: false
 permissions:
-  pull-requests: write
   actions: write
   contents: write
+concurrency: update-flake
 jobs:
   update:
+    if: github.event.schedule != '0 6 * * *' && !inputs.fast
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: sylph-co
+          fetch-depth: 0
       - uses: DeterminateSystems/nix-installer-action@main
       - name: Configure git
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email 'github-actions[bot]@users.noreply.github.com'
       - run: nix flake update --commit-lock-file
-      - run: nix shell nixpkgs#python3 nixpkgs#npins --command ./update-script.sh # Update pins & MC Mods
+      - run: nix shell nixpkgs#python3 nixpkgs#npins nixpkgs#jaq --command ./update-script.sh # Update pins & MC Mods
       - name: Check for changes in minecraft mods
         run: |
           if git diff --exit-code modules/nixos/minecraft-server/sources.json; then
@@ -47,7 +57,26 @@ jobs:
           else
             echo "Wivrn apk update failed, skipping"
           fi
-      - name: Create Pull Request
-        uses: peter-evans/create-pull-request@v8
+      - run: git pull --rebase --autostash origin sylph-co && git push origin HEAD:sylph-co
+  fast-track:
+    if: github.event.schedule == '0 6 * * *' || inputs.fast
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
         with:
-          title: "Auto update packages"
+          ref: sylph-co
+          fetch-depth: 0
+      - uses: DeterminateSystems/nix-installer-action@main
+      - name: Configure git
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+      - run: nix flake update moonlight-mod nix-citizen nix-gaming nix-index-database nix-minecraft nixcord spicetify-nix
+      - name: Update nixpkgs-xr # held back if wivrn has no apk yet
+        run: |
+          cp flake.lock "$RUNNER_TEMP"
+          nix flake update nixpkgs-xr
+          nix shell nixpkgs#jaq --command bash ./modules/nixos/vr/wivrn-unstable-apk.sh || cp "$RUNNER_TEMP/flake.lock" .
+      - run: nix run nixpkgs#npins -- update
+      - run: git diff --quiet || git commit -am "Update pins"
+      - run: git pull --rebase origin sylph-co && git push origin HEAD:sylph-co
