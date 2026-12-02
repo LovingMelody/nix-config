@@ -31,7 +31,7 @@ in {
     isGui = true;
     autoUpgrade.operation = "boot";
     virt.enable = true;
-    autoUpgrade.enable = false;
+    autoUpgrade.enable = true;
     users.enable = true;
     time.enable = true;
     gaming = {
