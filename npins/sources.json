@@ -22,9 +22,9 @@
       },
       "branch": "master",
       "submodules": false,
-      "revision": "0551280ade71e606d7df08ca56e4af83c0daf9e5",
-      "url": "https://github.com/cachyos/kernel-patches/archive/0551280ade71e606d7df08ca56e4af83c0daf9e5.tar.gz",
-      "hash": "sha256-X4VdY9zllny1TapAhcriH1cB1QEkMYyZfqI3gsT7dfA="
+      "revision": "7e7057cfa334c88b408afd848dee55e10f67895f",
+      "url": "https://github.com/cachyos/kernel-patches/archive/7e7057cfa334c88b408afd848dee55e10f67895f.tar.gz",
+      "hash": "sha256-eDgm9qNPUCTzR8iltcnORTQXBkvU9Bg+UGL58LRllWM="
     },
     "dxvk": {
       "type": "Git",
@@ -88,9 +88,9 @@
       },
       "branch": "master",
       "submodules": false,
-      "revision": "68dfaeed231411dc22462c1cea5228c42ef6059d",
-      "url": "https://codeberg.org/mikf/gallery-dl/archive/68dfaeed231411dc22462c1cea5228c42ef6059d.tar.gz",
-      "hash": "sha256-zA7nSXoCsMoEmH388n1f3I17zzC6YbaV/MMllp2dJbE="
+      "revision": "25a19baf496a80e8a9b83e82c13395651001f4ce",
+      "url": "https://codeberg.org/mikf/gallery-dl/archive/25a19baf496a80e8a9b83e82c13395651001f4ce.tar.gz",
+      "hash": "sha256-f1Pjq9Md4zywnFyjozZ39n5z2GbwOESoFueZIdFsT2U="
     },
     "gallery-dl-stable": {
       "type": "GitRelease",
@@ -199,9 +199,9 @@
       },
       "branch": "master",
       "submodules": false,
-      "revision": "c01398fd405d4e3c2e20f6dfc3ca6ee0fa4ec431",
-      "url": "https://github.com/NixOS/nixpkgs/archive/c01398fd405d4e3c2e20f6dfc3ca6ee0fa4ec431.tar.gz",
-      "hash": "sha256-qVi6+l0ciVKprDvuwZ/Tpbv4vH0cd8Zki4/Fwt339VM="
+      "revision": "6511efd531f16e0353e9d7915b6a8691fecf5c7f",
+      "url": "https://github.com/NixOS/nixpkgs/archive/6511efd531f16e0353e9d7915b6a8691fecf5c7f.tar.gz",
+      "hash": "sha256-5gJ9IpcWjC/Qikxz74kXuxFyxT8cXIdhNcQ+A9AU1Sw="
     },
     "npins": {
       "type": "GitRelease",
@@ -340,9 +340,9 @@
       },
       "branch": "master",
       "submodules": true,
-      "revision": "55a2e43b6048304aa3f4ef0f8b71c46762a926b6",
+      "revision": "f8c1cae83aaff30d5bfa20f0e4b0245db5b978d7",
       "url": null,
-      "hash": "sha256-M/R2xZmyqD7ndGOKXjTVeUvLHyjzPPEslXI3wypQdfU="
+      "hash": "sha256-tAbMS8GerrsAC+udN0L7PdC2fVMGGAqkD7m+/xaiN4c="
     },
     "xivlauncher-rb": {
       "type": "GitRelease",
