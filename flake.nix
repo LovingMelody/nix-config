@@ -177,6 +177,7 @@
         _nix-ci-ollama = hostPkgs.ollama;
         _nix-ci-onnxruntime = hostPkgs.onnxruntime;
         _nix-ci-opencv = hostPkgs.opencv;
+        _nix-ci-openvino = hostPkgs.openvino;
         _nix-ci-suitesparse = hostPkgs.suitesparse;
         _nix-ci-sunshine = hostPkgs.sunshine;
         _nix-ci-wivrn = hostPkgs.wivrn;
