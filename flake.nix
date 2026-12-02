@@ -119,49 +119,68 @@
         };
     in
       builtins.mapAttrs (name: _: mkHost name) (filterAttrs (_n: t: t == "directory") (builtins.readDir "${self}/systems"));
-    packages = forAllSystems (pkgs: {
-      inherit
-        (pkgs)
-        star-citizen
-        rsi-launcher
-        wine-astral
-        catppuccin-base16
-        # npins
-        gargoyle
-        gallery-dl
-        gallery-dl-unstable
-        nitch
-        rename-padded-numbers
-        textools
-        unique-basenames
-        gposingway
-        slower
-        brave
-        discord
-        nixpkgs-using
-        r2modman
-        ;
-      # inherit
-      #   (
-      #     if (pkgs.stdenv.targetPlatform.system == self.nixosConfigurations.Snow.pkgs.stdenv.hostPlatform.system)
-      #     then self.nixosConfigurations.Snow.pkgs
-      #     else pkgs
-      #   )
-      #   nunif-iw3
-      #   ;
-      inherit (pkgs.kdePackages) qtwebengine;
-      inherit (pkgs.obs-studio-plugins) obs-ios-camera-source; #obs-image-reaction;
-      topology-map =
-        (import inputs.nix-topology {
-          inherit pkgs;
-          modules = [
-            ./topology
-            {inherit (self) nixosConfigurations;}
-          ];
-        }).config.output;
+    packages = forAllSystems (pkgs:
+      {
+        inherit
+          (pkgs)
+          star-citizen
+          rsi-launcher
+          wine-astral
+          catppuccin-base16
+          # npins
+          gargoyle
+          gallery-dl
+          gallery-dl-unstable
+          nitch
+          rename-padded-numbers
+          textools
+          unique-basenames
+          gposingway
+          slower
+          brave
+          discord
+          nixpkgs-using
+          r2modman
+          ;
+        # inherit
+        #   (
+        #     if (pkgs.stdenv.targetPlatform.system == self.nixosConfigurations.Snow.pkgs.stdenv.hostPlatform.system)
+        #     then self.nixosConfigurations.Snow.pkgs
+        #     else pkgs
+        #   )
+        #   nunif-iw3
+        #   ;
+        inherit (pkgs.kdePackages) qtwebengine;
+        inherit (pkgs.obs-studio-plugins) obs-ios-camera-source; #obs-image-reaction;
+        topology-map =
+          (import inputs.nix-topology {
+            inherit pkgs;
+            modules = [
+              ./topology
+              {inherit (self) nixosConfigurations;}
+            ];
+          }).config.output;
 
-      installer-iso = self.nixosConfigurations.installer.config.system.build.images.iso-installer;
-    });
+        installer-iso = self.nixosConfigurations.installer.config.system.build.images.iso-installer;
+      }
+      # Heavy builds as their own ci jobs
+      # These build against Snow for now since Snow & Vulpix follow the same
+      # Package set
+      // lib.optionalAttrs (pkgs.stdenv.hostPlatform.system == "x86_64-linux") (let
+        hostPkgs = self.nixosConfigurations.Snow.pkgs;
+      in {
+        _nix-ci-cudnn-frontend = hostPkgs.cudaPackages.cudnn-frontend;
+        _nix-ci-firefox = hostPkgs.firefox-unwrapped; # normally from cache.nixos.org, 2h if it ever is not
+        _nix-ci-llama-cpp = hostPkgs.llama-cpp;
+        _nix-ci-obs-backgroundremoval = hostPkgs.obs-studio-plugins.obs-backgroundremoval;
+        _nix-ci-obs-studio = hostPkgs.obs-studio;
+        _nix-ci-ollama = hostPkgs.ollama;
+        _nix-ci-onnxruntime = hostPkgs.onnxruntime;
+        _nix-ci-opencv = hostPkgs.opencv;
+        _nix-ci-suitesparse = hostPkgs.suitesparse;
+        _nix-ci-sunshine = hostPkgs.sunshine;
+        _nix-ci-wivrn = hostPkgs.wivrn;
+      }));
   };
   nixConfig = {
     extra-substituters = [];
