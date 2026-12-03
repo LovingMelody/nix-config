@@ -6,10 +6,11 @@
   git,
   jaq,
   openssh,
+  coreutils,
 }:
 writeShellApplication {
   name = "_nix-ci-promote-task";
-  runtimeInputs = [curl git jaq openssh];
+  runtimeInputs = [coreutils curl git jaq openssh];
   text = ''
     export SSL_CERT_FILE=${cacert}/etc/ssl/certs/ca-bundle.crt
     export GIT_SSH_COMMAND="ssh -i $PROMOTE_SSH_KEY -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new"
