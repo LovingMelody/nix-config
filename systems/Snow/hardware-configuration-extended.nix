@@ -107,5 +107,8 @@ in {
       };
     };
   };
-  topology.self.interfaces.enp7s0.network = "home";
+  topology.self.interfaces = {
+    enp7s0.network = "home";
+    wlp7s0f0.network = "home";
+  };
 }

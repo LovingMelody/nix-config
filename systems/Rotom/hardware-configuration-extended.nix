@@ -27,4 +27,11 @@
 
   services.fwupd.enable = true;
   networking.interfaces.enp7s0.wakeOnLan.enable = true;
+  topology.self.interfaces = {
+    enp7s0.network = "home";
+    wlan0 = {
+      network = "home";
+      addresses = ["DHCP"];
+    };
+  };
 }

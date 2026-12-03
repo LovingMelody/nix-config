@@ -9,6 +9,7 @@
     (lib)
     mkDefault
     mkEnableOption
+    mkForce
     mkIf
     mkOption
     types
@@ -77,9 +78,8 @@ in {
   };
 
   config = mkIf cfg.enable {
-    topology.self.services.minecraft = {
-      name = "Minecraft (${cfg.worldName})";
-    };
+    # Already added by nix-topology, just set the name
+    topology.self.services.nix-minecraft.name = mkForce "Minecraft (${cfg.worldName})";
     users.users.minecraft = {
       description = "Minecraft server service user";
       home = mkDefault cfg.dataDir;

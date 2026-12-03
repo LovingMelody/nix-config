@@ -2,7 +2,6 @@
 {
   lib,
   config,
-  pkgs,
   ...
 }: let
   cfg = config.TM.networking.tailscale;
@@ -48,10 +47,6 @@ in {
           network = "tailScale";
           virtual = true;
           type = "tailscale";
-          icon = pkgs.fetchurl {
-            url = "https://simpleicons.org/icons/tailscale.svg";
-            hash = "sha256-gOzd4IwqTN2qZER/y/r6uBMmhkZxzTO3/D1AxMhmHfw=";
-          };
         };
         services = {
           tailscale = {

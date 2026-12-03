@@ -157,7 +157,8 @@
             inherit pkgs;
             modules = [
               ./topology
-              {inherit (self) nixosConfigurations;}
+              # Skip the boot images
+              {nixosConfigurations = removeAttrs self.nixosConfigurations ["Netboot" "installer"];}
             ];
           }).config.output;
 
