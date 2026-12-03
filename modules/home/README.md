@@ -41,4 +41,3 @@
 | tmux         | ./tmux         | Tmux configuration                                               |
 | waybar       | ./waybar       | Wayland bar config, used for hyprland                            |
 | zsh          | ./zsh          | ZSH configuration                                                |
-| keys         | ./keys         | User keys (trust store in config)                                |
