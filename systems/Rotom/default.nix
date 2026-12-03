@@ -10,7 +10,6 @@
 
   sops.secrets = lib.mkIf config.services.photoprism.enable {
     prism = {
-      enable = config.services.photoprism.enable;
       owner = config.systemd.services.photoprism.serviceConfig.User;
       group = config.systemd.services.photoprism.serviceConfig.Group;
       path = "/.secrets-extra/photoprism-admin";
@@ -62,7 +61,6 @@
       package = pkgs.mariadb;
       settings = {
         mysqld = {
-          port = 3036;
           bind-address = "127.0.0.1";
         };
       };
