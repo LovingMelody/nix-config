@@ -199,9 +199,9 @@
       },
       "branch": "master",
       "submodules": false,
-      "revision": "9bc17be85aeeaf93f0f54012c6618be9b5475ef5",
-      "url": "https://github.com/NixOS/nixpkgs/archive/9bc17be85aeeaf93f0f54012c6618be9b5475ef5.tar.gz",
-      "hash": "sha256-0fsH/IRPwvZ6scJzEo/OFhhSUOp3DBrm8wW6VaASv/U="
+      "revision": "f104b638f5c69e0a1fe5deefb714c841d9aaf1d5",
+      "url": "https://github.com/NixOS/nixpkgs/archive/f104b638f5c69e0a1fe5deefb714c841d9aaf1d5.tar.gz",
+      "hash": "sha256-3+1LVwyi5HdEkV25llDzJ7SpNcMelHDvkPyqWmNYkkY="
     },
     "npins": {
       "type": "GitRelease",
