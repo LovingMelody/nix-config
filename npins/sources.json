@@ -35,9 +35,9 @@
       },
       "branch": "master",
       "submodules": true,
-      "revision": "c5a1e6355114b03cea7782f9eb14abd129e218e3",
+      "revision": "069a0ce158b54319d29efdf89d847346624755d4",
       "url": null,
-      "hash": "sha256-L2k+cpAYQUxUqVkPf/2HOZtaVhCC7DrJNpp6XZPWgz0="
+      "hash": "sha256-PHN6xBIhUCsWDtgSUyY+aGTku3+Ejhvf8nToHoVNpmQ="
     },
     "dxvk-gplasync": {
       "type": "Git",
@@ -74,9 +74,9 @@
       },
       "branch": "master",
       "submodules": false,
-      "revision": "8034c0cd5b44e6777e82ce42777094230c797f7e",
-      "url": "https://github.com/wwmm/easyeffects/archive/8034c0cd5b44e6777e82ce42777094230c797f7e.tar.gz",
-      "hash": "sha256-qNNLpWQsY2MmPvZNmaR2j/moaUNsMkeshkhWP+dSqQc="
+      "revision": "7bcfd232c7177fe0a9e9c6be60ab199481cef858",
+      "url": "https://github.com/wwmm/easyeffects/archive/7bcfd232c7177fe0a9e9c6be60ab199481cef858.tar.gz",
+      "hash": "sha256-zpPeYyQpeV80hUiV9gjCMiGKo4T0J81ZllQFNYUrVq8="
     },
     "gallery-dl": {
       "type": "Git",
@@ -88,9 +88,9 @@
       },
       "branch": "master",
       "submodules": false,
-      "revision": "25a19baf496a80e8a9b83e82c13395651001f4ce",
-      "url": "https://codeberg.org/mikf/gallery-dl/archive/25a19baf496a80e8a9b83e82c13395651001f4ce.tar.gz",
-      "hash": "sha256-f1Pjq9Md4zywnFyjozZ39n5z2GbwOESoFueZIdFsT2U="
+      "revision": "f43519b0efa89c52b89fb8a806f9013a1324bd81",
+      "url": "https://codeberg.org/mikf/gallery-dl/archive/f43519b0efa89c52b89fb8a806f9013a1324bd81.tar.gz",
+      "hash": "sha256-emzTsqBCoG0q3aE6FJh3d3P6Gt3E0JMV0J9FE44yQZw="
     },
     "gallery-dl-stable": {
       "type": "GitRelease",
@@ -186,9 +186,9 @@
       },
       "branch": "master",
       "submodules": false,
-      "revision": "6a981983120a7008d206bfd754837749ab8ea128",
-      "url": "https://github.com/mpv-player/mpv/archive/6a981983120a7008d206bfd754837749ab8ea128.tar.gz",
-      "hash": "sha256-vmTwAtdkSGUIpGn4u3Tb6olM7irH/lK5+VRLd6+E1u4="
+      "revision": "97f1d50712d2f1256a6a99a5031a91ba9804e65b",
+      "url": "https://github.com/mpv-player/mpv/archive/97f1d50712d2f1256a6a99a5031a91ba9804e65b.tar.gz",
+      "hash": "sha256-0bdGKHvhuzvy4soIAmK6pXWcLFmmU3slkHhhBDTpTe0="
     },
     "nixpkgs-fast": {
       "type": "Git",
@@ -199,9 +199,9 @@
       },
       "branch": "master",
       "submodules": false,
-      "revision": "6511efd531f16e0353e9d7915b6a8691fecf5c7f",
-      "url": "https://github.com/NixOS/nixpkgs/archive/6511efd531f16e0353e9d7915b6a8691fecf5c7f.tar.gz",
-      "hash": "sha256-5gJ9IpcWjC/Qikxz74kXuxFyxT8cXIdhNcQ+A9AU1Sw="
+      "revision": "9bc17be85aeeaf93f0f54012c6618be9b5475ef5",
+      "url": "https://github.com/NixOS/nixpkgs/archive/9bc17be85aeeaf93f0f54012c6618be9b5475ef5.tar.gz",
+      "hash": "sha256-0fsH/IRPwvZ6scJzEo/OFhhSUOp3DBrm8wW6VaASv/U="
     },
     "npins": {
       "type": "GitRelease",
@@ -255,9 +255,9 @@
       },
       "branch": "main",
       "submodules": false,
-      "revision": "d613ec92547e2d2dd926b06f8219d5789a3d5cc8",
-      "url": "https://github.com/royshil/obs-backgroundremoval/archive/d613ec92547e2d2dd926b06f8219d5789a3d5cc8.tar.gz",
-      "hash": "sha256-9GkwSpgQAQyH9YWBAkvsmqDh2948wLlbRR14qmUu+Zg="
+      "revision": "5deaaa856db416495a198f35c07922fef0cc4e59",
+      "url": "https://github.com/royshil/obs-backgroundremoval/archive/5deaaa856db416495a198f35c07922fef0cc4e59.tar.gz",
+      "hash": "sha256-iiYEQGwuzo5wfl/7oTxMmXdXxUNOdj/hJD80ImzXGPc="
     },
     "obs-image-reaction": {
       "type": "Git",
@@ -340,9 +340,9 @@
       },
       "branch": "master",
       "submodules": true,
-      "revision": "f8c1cae83aaff30d5bfa20f0e4b0245db5b978d7",
+      "revision": "0959f0e49d67d28d02f3dcc529435dfbeefb5d1c",
       "url": null,
-      "hash": "sha256-tAbMS8GerrsAC+udN0L7PdC2fVMGGAqkD7m+/xaiN4c="
+      "hash": "sha256-tRCWJ58ho/mlJnl03mIwflMuM56fbKRmfnDIKHP2X3U="
     },
     "xivlauncher-rb": {
       "type": "GitRelease",
