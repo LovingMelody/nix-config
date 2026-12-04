@@ -199,9 +199,9 @@
       },
       "branch": "master",
       "submodules": false,
-      "revision": "a09a91fbdccabc4c45e2b2452d0ba3f2ae1a16a1",
-      "url": "https://github.com/NixOS/nixpkgs/archive/a09a91fbdccabc4c45e2b2452d0ba3f2ae1a16a1.tar.gz",
-      "hash": "sha256-kqQjONEltNaKchWpQCaP6uYWULLISAkZyl8mSUWH77s="
+      "revision": "bc9c76f16a1d1a43d156d034fbb3b8183bf096da",
+      "url": "https://github.com/NixOS/nixpkgs/archive/bc9c76f16a1d1a43d156d034fbb3b8183bf096da.tar.gz",
+      "hash": "sha256-pnHpgBP3cDnsV2vtuLNZeD1Vf5qbbWKWwTxgN5DkQjg="
     },
     "npins": {
       "type": "GitRelease",
@@ -340,9 +340,9 @@
       },
       "branch": "master",
       "submodules": true,
-      "revision": "0959f0e49d67d28d02f3dcc529435dfbeefb5d1c",
+      "revision": "16ff748bd71a8662ac993fdf66f79370357608c4",
       "url": null,
-      "hash": "sha256-tRCWJ58ho/mlJnl03mIwflMuM56fbKRmfnDIKHP2X3U="
+      "hash": "sha256-A8SwR06M6fx1BlVE6J6BQIebrfNQYhFNSa1hJY6uZyY="
     },
     "xivlauncher-rb": {
       "type": "GitRelease",
