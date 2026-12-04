@@ -88,7 +88,7 @@ in rec {
     + lib.toLower (builtins.substring 1 (builtins.stringLength str) str);
 
   stateVersion = {
-    nixos = "26.05";
+    nixos = "26.11";
     # This should be the same as nixos
     home = stateVersion.nixos;
     darwin = 6;
