@@ -53,6 +53,13 @@ in {
       };
     };
 
+    xdg.mimeApps = let
+      claude = {"x-scheme-handler/claude-cli" = "claude-code-url-handler.desktop";};
+    in {
+      associations.added = claude;
+      defaultApplications = claude;
+    };
+
     gtk.font.size = lib.mkDefault 12;
     home = {
       sessionVariables = {

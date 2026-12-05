@@ -17,5 +17,11 @@ in {
         isDefault = true;
       };
     };
+    xdg.mimeApps.defaultApplications = lib.genAttrs [
+      "x-scheme-handler/mailto"
+      "message/rfc822"
+      "text/calendar"
+      "text/x-vcard"
+    ] (_: "thunderbird.desktop");
   };
 }

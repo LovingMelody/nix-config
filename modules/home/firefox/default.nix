@@ -80,6 +80,9 @@ in {
         "application/x-extension-xht" = "firefox.desktop";
       };
     };
+    # This file can be modified on application launch, we dont want this to break
+    # home-manager activation
+    xdg.configFile."mimeapps.list".force = mkIf config.xdg.mimeApps.enable true;
     stylix.targets.firefox.profileNames = ["default"];
     # Replaced by catppuccinTheme below to avoid IFD.
     catppuccin.firefox.enable = false;

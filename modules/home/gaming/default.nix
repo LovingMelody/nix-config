@@ -50,6 +50,7 @@ in {
     };
   };
   config = mkIf cfg.enable {
+    xdg.mimeApps.defaultApplications."x-scheme-handler/ror2mm" = "r2modman.desktop";
     # catppuccin/nix replaces MangoHud.conf
     catppuccin.mangohud.enable = false;
     stylix.targets.mangohud.enable = false;
