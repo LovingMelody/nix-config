@@ -71,7 +71,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email 'github-actions[bot]@users.noreply.github.com'
-      - run: nix flake update moonlight-mod nix-citizen nix-gaming nix-index-database nix-minecraft nixcord spicetify-nix
+      - run: nix flake update moonlight-mod nix-citizen nix-gaming nix-index-database nix-minecraft nixcord spicetify-nix --commit-lock-file
       - name: Update nixpkgs-xr # held back if wivrn has no apk yet
         run: |
           cp flake.lock "$RUNNER_TEMP"
