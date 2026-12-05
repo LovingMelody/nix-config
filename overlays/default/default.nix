@@ -79,6 +79,11 @@ in
     gallery-dl-unstable = pinnedOverlay final.gallery-dl pins.gallery-dl null;
     yt-dlp = pinnedOverlay prev.yt-dlp pins.yt-dlp pins.yt-dlp.version;
 
+    r2modman =
+      if prev.r2modman.version == "3.2.21" && lib.functionArgs prev.r2modman.override ? electron
+      then prev.r2modman.override {electron = final.electron_44;}
+      else prev.r2modman;
+
     inherit
       (nix-reshade.system.packages.${final.stdenv.hostPlatform.system})
       reshade
