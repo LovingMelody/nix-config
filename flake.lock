@@ -1045,11 +1045,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796451092,
-        "narHash": "sha256-S26rBnAlE1NFJTOPJSPdSpTQOP1/+OVZHuxBiKTVXsQ=",
+        "lastModified": 1796536709,
+        "narHash": "sha256-W0ecV9U9hTPr+5QpccIxnKBNuS4WQeUdWDy9DGWmxQA=",
         "owner": "nix-community",
         "repo": "nixpkgs-xr",
-        "rev": "90cc8f1f8d5206cc41d8818c1c7d3af3c786bbb3",
+        "rev": "c3b18db8c4eddacde181ffdcd2dc5d184fc176d0",
         "type": "github"
       },
       "original": {

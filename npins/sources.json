@@ -88,9 +88,9 @@
       },
       "branch": "master",
       "submodules": false,
-      "revision": "fcc8fb3118f5ffd80f39fd33df5e4c5b4669ce3f",
-      "url": "https://codeberg.org/mikf/gallery-dl/archive/fcc8fb3118f5ffd80f39fd33df5e4c5b4669ce3f.tar.gz",
-      "hash": "sha256-2Pj1bE+nt0kDX9iXxZvwwGl516VzGKmkfXRBToOczIY="
+      "revision": "22c985d72eb5b32015583299e59a81458b395a08",
+      "url": "https://codeberg.org/mikf/gallery-dl/archive/22c985d72eb5b32015583299e59a81458b395a08.tar.gz",
+      "hash": "sha256-kI4VpBo4fFuOFejhkz81j7dePGwl1cedF35DK1yZ5L8="
     },
     "gallery-dl-stable": {
       "type": "GitRelease",
@@ -186,9 +186,9 @@
       },
       "branch": "master",
       "submodules": false,
-      "revision": "fada47d1580c5a3dce64c19ddeb5393b1757cd24",
-      "url": "https://github.com/mpv-player/mpv/archive/fada47d1580c5a3dce64c19ddeb5393b1757cd24.tar.gz",
-      "hash": "sha256-Z/ZlaQ8Egy0GODgtxJwvU3x5kDqp/Olvk+Du54nrt8I="
+      "revision": "2a106158fb0ff3a2080dbb489c681fa5c2af488b",
+      "url": "https://github.com/mpv-player/mpv/archive/2a106158fb0ff3a2080dbb489c681fa5c2af488b.tar.gz",
+      "hash": "sha256-ZgL6EslxiQWG/S8L7GD+MSW5LhhleAKu+ZJKw5JEOs4="
     },
     "nixpkgs-fast": {
       "type": "Git",
@@ -199,9 +199,9 @@
       },
       "branch": "master",
       "submodules": false,
-      "revision": "5e1206dbdd40812411172f3616112aaff48893be",
-      "url": "https://github.com/NixOS/nixpkgs/archive/5e1206dbdd40812411172f3616112aaff48893be.tar.gz",
-      "hash": "sha256-5IK3ri+S5xpflk7rwufCW22hvcC9IOhZk0tnxFfmHfk="
+      "revision": "f41a879ac623c4c1a29da96bc2df3acca04fd168",
+      "url": "https://github.com/NixOS/nixpkgs/archive/f41a879ac623c4c1a29da96bc2df3acca04fd168.tar.gz",
+      "hash": "sha256-ku4Jq35AgesvMY3xgIyQbTuPad/JI3btlSKintHCr9c="
     },
     "npins": {
       "type": "GitRelease",
@@ -255,9 +255,9 @@
       },
       "branch": "main",
       "submodules": false,
-      "revision": "e16542e13dc9ad6edb532cc49a8bf3f38923cfe2",
-      "url": "https://github.com/royshil/obs-backgroundremoval/archive/e16542e13dc9ad6edb532cc49a8bf3f38923cfe2.tar.gz",
-      "hash": "sha256-AO6u2aCrMXevXcelNNW4fdK2VRLWA6q9nJjYXZ/Xp+k="
+      "revision": "7b7bcf4ddfe69a92d07dd008f7bbf68a48919924",
+      "url": "https://github.com/royshil/obs-backgroundremoval/archive/7b7bcf4ddfe69a92d07dd008f7bbf68a48919924.tar.gz",
+      "hash": "sha256-WyvKHTtldZP7vQQYaCmJakp3voFb7MVHf4AhYWQ5HOQ="
     },
     "obs-image-reaction": {
       "type": "Git",
@@ -371,10 +371,10 @@
       "version_upper_bound": null,
       "release_prefix": null,
       "submodules": false,
-      "version": "2026.11.23",
-      "revision": "6f73a8d1664a58cdef8c25f01ffb5ab9cf730408",
-      "url": "https://api.github.com/repos/yt-dlp/yt-dlp/tarball/refs/tags/2026.11.23",
-      "hash": "sha256-BpxnzY9GOs9sTv/ZWAwYiiJS7VfaMtp5HHOtXDAGgc0="
+      "version": "2026.12.06",
+      "revision": "8e2116f51251506f0f041f089695a375b528ed4b",
+      "url": "https://api.github.com/repos/yt-dlp/yt-dlp/tarball/refs/tags/2026.12.06",
+      "hash": "sha256-JVbE0mhbrygY9w3sKAf7kUawz9flY4UXHF+W1WsZSRw="
     }
   },
   "version": 8
