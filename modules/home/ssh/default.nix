@@ -20,6 +20,7 @@ in {
           identitiesOnly = true;
           identityFile = "${config.home.homeDirectory}/.ssh/nixbuild.pub";
         };
+        "Host rotom rotom.*".forwardAgent = true;
       };
     };
   };
