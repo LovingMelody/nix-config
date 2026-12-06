@@ -13,7 +13,10 @@
   hybridLaptop = hw.hasReport && config.TM.isLaptop && hw.gpu.nvidia && (hw.gpu.amd || hw.gpu.intel);
   inherit (lib) mkDefault mkEnableOption mkIf mkRenamedOptionModule;
 in {
-  imports = [(mkRenamedOptionModule ["TM" "MyNextGPUWillNotBeNvidia"] ["TM" "nvidia" "enable"])];
+  imports = [
+    (mkRenamedOptionModule ["TM" "MyNextGPUWillNotBeNvidia"] ["TM" "nvidia" "enable"])
+    ./nvk.nix
+  ];
 
   options.TM.nvidia.enable = mkEnableOption "NVIDIA driver, Wayland and Proton/DLSS integration";
 

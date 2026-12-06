@@ -177,6 +177,19 @@
       "url": null,
       "hash": "sha256-4m+YUvVCN3VzL4/338qW/o4k0la0IJeAUCefHRkHHJk="
     },
+    "mesa": {
+      "type": "Git",
+      "repository": {
+        "type": "GitLab",
+        "repo_path": "mesa/mesa",
+        "server": "https://gitlab.freedesktop.org/"
+      },
+      "branch": "main",
+      "submodules": false,
+      "revision": "5c23a0adeddf2638eb8359271d6d881b8f695659",
+      "url": "https://gitlab.freedesktop.org/api/v4/projects/mesa%2Fmesa/repository/archive.tar.gz?sha=5c23a0adeddf2638eb8359271d6d881b8f695659",
+      "hash": "sha256-D3vtWWdkXdAfj7MPlPJa/eDHZpiC8bNrJw4083VSrLo="
+    },
     "mpv": {
       "type": "Git",
       "repository": {

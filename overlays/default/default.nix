@@ -128,6 +128,30 @@ in
     });
 
     linux-wallpaperengine = pinnedOverlay prev.linux-wallpaperengine pins.linux-wallpaperengine "git";
+    mesa-git = let
+      subprojects = "${evalPins.mesa}/subprojects";
+      wrap = f:
+        lib.listToAttrs (map (kv: lib.nameValuePair (builtins.head kv) (lib.last kv))
+          (lib.remove null (map (builtins.match "([a-z_]+) = (.+)") (lib.splitString "\n" (builtins.readFile "${subprojects}/${f}")))));
+      crates = lib.filter (w: lib.hasInfix "crates.io" (w.source_url or "")) (map wrap (lib.filter (lib.hasSuffix ".wrap") (lib.attrNames (builtins.readDir subprojects))));
+    in
+      (pinnedOverlay prev.mesa pins.mesa "git").overrideAttrs (o: {
+        # renamed on main
+        mesonFlags = map (builtins.replaceStrings ["-Damdgpu-virtio=true"] ["-Damd-options=use-llvm,virtio"]) o.mesonFlags;
+        # nixpkgs only fetches the crates the release needs
+        env =
+          o.env
+          // {
+            MESON_PACKAGE_CACHE_DIR = final.linkFarm "mesa-git-crates" (map (w: {
+                name = w.source_filename;
+                path = final.fetchurl {
+                  url = w.source_url;
+                  sha256 = w.source_hash;
+                };
+              })
+              crates);
+          };
+      });
 
     lutris = prev.lutris.override {
       steamSupport = true;

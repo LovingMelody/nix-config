@@ -90,7 +90,10 @@ in {
     isDesktop = mkDefault true;
     hasHDRDisplay = mkDefault true;
     hasWifi7 = mkDefault true;
-    nvidia.enable = true;
+    nvidia = {
+      enable = true;
+      nvkSpecialisation = true;
+    };
     services.liquidctl = {
       enable = true;
       config = {
