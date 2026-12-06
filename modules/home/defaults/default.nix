@@ -48,7 +48,7 @@ in {
       file = {
         # TODO: Make this a variable
         ".face" = mkIf (config.home.username == "melody") {
-          source = builtins.fetchurl {
+          source = pkgs.fetchurl {
             url = "https://cdn.little-melody.net/Public/face.png";
             sha256 = "1cq388rr3lzbdcb0zswzihsp19smjn2wnjx1bwdzmrb1hdj8anxx";
           };

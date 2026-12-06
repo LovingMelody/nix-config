@@ -40,7 +40,7 @@ in {
         })
       ];
       programs.dconf.enable = true;
-      boot.plymouth.logo = builtins.fetchurl {
+      boot.plymouth.logo = pkgs.fetchurl {
         url = "https://raw.githubusercontent.com/catppuccin/catppuccin/b3584ebc7a74fed37bd7d0dda494d88c17248439/assets/footers/gray0_ctp_on_line.png";
         sha256 = "0avvj5mr642v4djkpwym8drgzq4pskh4bdpb5998spplr8ymqq17";
       };
