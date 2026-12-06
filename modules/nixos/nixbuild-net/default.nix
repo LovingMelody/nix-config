@@ -43,7 +43,7 @@ in {
           supportedFeatures = [
             "benchmark"
             "big-parallel"
-            "x86-64-v3"
+            "gccarch-x86-64-v3"
           ];
         }
         {
