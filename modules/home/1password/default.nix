@@ -12,8 +12,6 @@
     getExe'
     mkEnableOption
     mkIf
-    mkOption
-    types
     ;
 in {
   options.TM.programs._1password = {
@@ -27,13 +25,7 @@ in {
       // {
         default = cfg.enable && config.TM.isGui && config.home.username != "root";
       };
-    gpgSign = {
-      enable = mkEnableOption "Enable GPG Signing" // {default = cfg.sshAgent;};
-      signingKey = mkOption {
-        type = types.str;
-        description = "Signing key to be used";
-      };
-    };
+    gpgSign.enable = mkEnableOption "Enable GPG Signing" // {default = cfg.sshAgent;};
   };
 
   config = mkIf cfg.enable {
