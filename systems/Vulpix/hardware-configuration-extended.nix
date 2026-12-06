@@ -62,6 +62,7 @@
     hasHDRDisplay = lib.mkDefault false;
     programs.wine.binfmt = true;
     virt.enable = true;
+    defaults.hardwareTuning.amdPstate = false; # ga401 profile already adds amd_pstate=active
   };
   nixpkgs.config = {
     cudaSupport = lib.mkForce true;

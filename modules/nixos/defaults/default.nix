@@ -23,7 +23,10 @@ in
   {
     imports = [(TM.get-shared-module "defaults")];
     # replaces nixos-hardware common cpu/pc profiles
-    options.TM.defaults.hardwareTuning.enable = lib.mkEnableOption "hardware tuning based on the facter report" // {default = true;};
+    options.TM.defaults.hardwareTuning = {
+      enable = lib.mkEnableOption "hardware tuning based on the facter report" // {default = true;};
+      amdPstate = lib.mkEnableOption "amd_pstate=active on Zen 3+ CPUs" // {default = true;};
+    };
     config =
       mkMerge [
         (mkIf cfg.enable {
@@ -332,7 +335,7 @@ fhsenv}/usr/lib64 $out/lib")
         in {
           boot = {
             # amd-pstate needs CPPC, present from Zen 3 (family 25) on
-            kernelParams = mkIf (cpu.vendor == "AuthenticAMD" && cpu.family >= 25 && lib.versionAtLeast config.boot.kernelPackages.kernel.version "6.3") ["amd_pstate=active"];
+            kernelParams = mkIf (cfg.hardwareTuning.amdPstate && cpu.vendor == "AuthenticAMD" && cpu.family >= 25 && lib.versionAtLeast config.boot.kernelPackages.kernel.version "6.3") ["amd_pstate=active"];
             kernelModules = optional (cpu.kvmModule != null) cpu.kvmModule;
             # Graphics modules are left out on purpose: nvidia pulls ~200MB of GSP firmware into the initrd
             initrd.availableKernelModules = detected.boot.disk.kernelModules ++ detected.boot.keyboard.kernelModules;
