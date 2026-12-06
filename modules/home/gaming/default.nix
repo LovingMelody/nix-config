@@ -30,9 +30,13 @@ in {
       };
     dxvk-nvapi = {
       enable = mkEnableOption "Enable dxvk-nvapi only meant to be used on nixos" // {default = false;};
-      package = mkOption {
+      package32 = mkOption {
         type = lib.types.package;
-        default = pkgs.dxvk-nvapi;
+        default = pkgs.dxvk-nvapi-w32;
+      };
+      package64 = mkOption {
+        type = lib.types.package;
+        default = pkgs.dxvk-nvapi-w64;
       };
       smartLink = mkEnableOption "Smartly link nvapi to wine & ${config.home.homeDirectory}/Games" // {default = cfg.dxvk-nvapi.enable;};
     };
@@ -117,11 +121,11 @@ in {
       configFile = {
         "dxvk-nvapi/x32" = {
           inherit (cfg.dxvk-nvapi) enable;
-          source = "${cfg.dxvk-nvapi.package}/x32";
+          source = "${cfg.dxvk-nvapi.package32}/bin";
         };
         "dxvk-nvapi/x64" = {
           inherit (cfg.dxvk-nvapi) enable;
-          source = "${cfg.dxvk-nvapi.package}/x64";
+          source = "${cfg.dxvk-nvapi.package64}/bin";
         };
         "dxvk-nvapi/deps/nvngx.dll" = {
           inherit (cfg.dxvk-nvapi) enable;
