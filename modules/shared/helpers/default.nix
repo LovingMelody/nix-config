@@ -23,14 +23,14 @@ in {
     imageFormat = mkOption {
       # null = normal system build; image builds set e.g. "iso", "sd-aarch64".
       type = types.nullOr types.str;
-      default = fromOS "imageFormat" null;
+      default = fromOS ["imageFormat"] null;
       description = "Image format being built, if any. Replaces the old `format` module arg.";
     };
     knowsHiddenMove = mkEnableTarget "Host uses shared secrets" ["knowsHiddenMove"];
     libExtra = mkOption {
       description = "Libs from TM that are required to be loaded in with the config";
       type = types.attrs;
-      default = fromOS "libExtra" {
+      default = fromOS ["libExtra"] {
         inherit mkDisableTarget mkEnableTarget fromOS;
       };
     };
