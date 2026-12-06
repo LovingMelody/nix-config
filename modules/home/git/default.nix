@@ -42,7 +42,8 @@ in {
         };
       };
       signing = {
-        signByDefault = config.programs.gpg.enable;
+        format = "ssh";
+        signByDefault = true;
         key = lib.removeSuffix "\n" (builtins.readFile (lib.TM.get-ssh-key-file "melody" "primary"));
       };
     };

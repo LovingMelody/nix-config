@@ -22,9 +22,13 @@ in {
       // {
         default = osConfig.TM.programs._1password.enable or false;
       };
-    sshAgent = mkEnableOption "SSH Integration";
+    sshAgent =
+      mkEnableOption "SSH Integration"
+      // {
+        default = cfg.enable && config.TM.isGui && config.home.username != "root";
+      };
     gpgSign = {
-      enable = mkEnableOption "Enable GPG Signing";
+      enable = mkEnableOption "Enable GPG Signing" // {default = cfg.sshAgent;};
       signingKey = mkOption {
         type = types.str;
         description = "Signing key to be used";
@@ -50,16 +54,7 @@ in {
         }}/share/applications/1password-silent.desktop"
       ];
     };
-    programs.git = mkIf (cfg.gpgSign.enable && cfg.sshAgent) {
-      settings = {
-        "gpg \"ssh\"".program = "${getExe' pkgs._1password-gui "op-ssh-sign"}";
-        gpg.format = "ssh";
-      };
-      signing = {
-        key = cfg.gpgSign.signingKey;
-        signByDefault = true;
-      };
-    };
+    programs.git.signing.signer = mkIf (cfg.gpgSign.enable && cfg.sshAgent) (getExe' pkgs._1password-gui "op-ssh-sign");
     programs.ssh.settings = mkIf cfg.sshAgent {
       "Host *".identityAgent =
         if !stdenv.hostPlatform.isDarwin

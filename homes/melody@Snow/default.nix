@@ -19,17 +19,7 @@
     gaming.enable = true;
     home-profiles.desktop.enable = true;
     impermanence.enable = true;
-    programs = {
-      _1password = {
-        enable = true;
-        sshAgent = true;
-        gpgSign = {
-          enable = true;
-          signingKey = lib.removeSuffix "\n" (builtins.readFile (lib.TM.get-ssh-key-file "melody" "primary"));
-        };
-      };
-      git.enable = true;
-    };
+    programs.git.enable = true;
   };
   home.stateVersion = lib.TM.stateVersion.nixos;
 }
