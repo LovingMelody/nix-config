@@ -63,10 +63,19 @@ in {
 
           (dir "/var/lib/tailscale" "root" "root" "u=rwx,g=,o=")
           (dir "/var/db/sudo" "root" "root" "u=rwx,g=,o=")
-          (dir "/etc/secureboot" "root" "root" "u=rwx,g=rx,o=rx")
+          (dir "/var/lib/sbctl" "root" "root" "u=rwx,g=rx,o=rx")
           (dir "/etc/fwupd" "root" "root" "u=rwx,g=rx,o=rx")
           (dir "/etc/ssh/authorized_keys.d" "root" "root" "u=rwx,g=rx,o=rx")
           (dir "/var/lib/colord" "colord" "colord" "u=rwx,g=rx,o=rx")
+          (dir "/var/lib/fprint" "root" "root" "u=rwx,g=,o=")
+          "/var/lib/sops-nix"
+          "/var/lib/NetworkManager"
+          "/var/lib/AccountsService"
+          "/var/lib/tpm2-tss"
+          "/var/lib/systemd/timers"
+          "/var/lib/systemd/backlight"
+          "/var/lib/systemd/rfkill"
+          "/var/lib/systemd/linger"
         ];
         files = [
           "/etc/machine-id"
@@ -87,9 +96,21 @@ in {
           "/etc/ssh/ssh_host_ed25519_key.pub"
           "/etc/ssh/ssh_host_rsa_key"
           "/etc/ssh/ssh_host_rsa_key.pub"
+          "/etc/ssh/ssh_host_mldsa44_ed25519_key"
+          "/etc/ssh/ssh_host_mldsa44_ed25519_key.pub"
+          "/var/lib/systemd/random-seed"
+          "/var/lib/systemd/credential.secret"
+          "/etc/lact/config.yaml"
         ];
       };
     }
+    (mkIf config.services.asusd.enable {
+      environment.persistence.${cfg.persistentDirectory}.files = [
+        "/etc/asusd/fan_curves.ron"
+        # named after the keyboard's usb product id
+        "/etc/asusd/aura_19b6.ron"
+      ];
+    })
     (mkIf config.TM.users.enable {
       programs.fuse.userAllowOther = true;
       environment.persistence.${cfg.persistentDirectory} = {
