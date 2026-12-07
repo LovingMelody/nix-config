@@ -63,7 +63,6 @@
     programs.wine.binfmt = true;
     virt.enable = true;
     defaults.hardwareTuning.amdPstate = false; # ga401 profile already adds amd_pstate=active
-    nvidia.nvkSpecialisation = true;
   };
   nixpkgs.config = {
     cudaSupport = lib.mkForce true;
