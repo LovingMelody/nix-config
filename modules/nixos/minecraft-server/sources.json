@@ -1,7 +1,7 @@
 {
   "Balm": {
-    "sha512": "aaf07f5b94f7015c87df7b242f3f45f0729fb3f72d887745ad5c5ceb31eb071e425254009158774101676d6480f31c832dd60860d79da5b661cc10b84241c319",
-    "url": "https://cdn.modrinth.com/data/MBAkmtvl/versions/MYj31XNG/balm-fabric-26.3-26.3.0.3.jar"
+    "sha512": "00fa0120319852015172ca378b6d920bd0d80d7f40863acf468dfa8160ac9f1068cf7f4a8c3f56cfcebd70e83bb3e38110fd0168ae8f75f1f0010e4026686e16",
+    "url": "https://cdn.modrinth.com/data/MBAkmtvl/versions/Y4W5Ikou/balm-fabric-26.3-26.3.0.4.jar"
   },
   "ClothConfigAPI": {
     "sha512": "6c258fd152cc37d54d08e39a28bcf1e0bf663079f5c49dcd38d4065d9ec74b902de0c65f2bcea0525ed35e4a25da76b0f4c5e88255799e3abca3426d838f86d5",
@@ -12,12 +12,12 @@
     "url": "https://cdn.modrinth.com/data/VSNURh3q/versions/uJXIGMNg/c2me-fabric-mc26.3-0.4.2-alpha.0.126.jar"
   },
   "FabricAPI": {
-    "sha512": "5637dc2caeb6b1c397340f8066b4ec3db442ba1b1a4801a10a8f76e9466b2fd7bae0da856fd7cc38d1f32d0b40d530e3e5b18395e4eb26f9f54c86089e771e21",
-    "url": "https://cdn.modrinth.com/data/P7dR8mSH/versions/MkVuWdxf/fabric-api-0.168.0%2B26.3.jar"
+    "sha512": "de3cf06d71059aeaf57f8e24ef32ca32316ef0d97b499998797807c30d87509868dad221d752658d50f0a4940342cd4dbe11ded3aa7a04b8c9c3c2c2c86b6772",
+    "url": "https://cdn.modrinth.com/data/P7dR8mSH/versions/nhe4QKNC/fabric-api-0.169.0%2B26.3.jar"
   },
   "Gyser": {
-    "sha512": "cad1de45eb9e1f30ef15cd5a8c12a5ff9dd71b00279c6ac02a7443fe022fe34de337fd9fbf6c6437714a1acb8192a7b53b437ee08398b55362e8416125a31c3d",
-    "url": "https://cdn.modrinth.com/data/wKkoqHrH/versions/37rNORe3/Geyser-Fabric-2.12.1-b1318.jar"
+    "sha512": "cd7bdec4b98527d688a70e44fb14ff7f761e87fce962f09a432efe2a9f00687022d6d8023961e133549d65dfda84a59ca18f802012e3820bd409dd06ceb37e32",
+    "url": "https://cdn.modrinth.com/data/wKkoqHrH/versions/iHxrrOag/Geyser-Fabric-2.12.2-b1328.jar"
   },
   "Incendium": {
     "sha512": "9be3c614a6abd0d4b71c885cf7823cf4dc6252b006b4a1645a5f8319017275634b9baa22413fcb5f1664eb26a973c73b0439ca6d24669e34ae37965313fbd574",
@@ -28,8 +28,8 @@
     "url": "https://cdn.modrinth.com/data/fQEb0iXm/versions/UugdIYJw/krypton-0.3.2.jar"
   },
   "Lithium": {
-    "sha512": "033f85813b0bcafe848a55dd741b9b1a30685dcdf774a922507bf63716b16bfd0fc12856ffc4ca3c76a36f6dc73310a7dfdc4b6dc9e35c21a4482627b1d30b85",
-    "url": "https://cdn.modrinth.com/data/gvQqBUqZ/versions/Lal8mJGR/lithium-fabric-0.26.4%2Bmc26.3.jar"
+    "sha512": "4c607a6088867b424d3b1ada329dc073090c617f85ca4eb8311bf415e57a499d4c0b02d6fbe3a54cadbe57b36cca6e16871371982dc4316bf37075fa95558403",
+    "url": "https://cdn.modrinth.com/data/gvQqBUqZ/versions/W9og9eYF/lithium-fabric-0.26.6%2Bmc26.3.jar"
   },
   "NetherPortalFix": {
     "sha512": "3e30a398702f49e6336870951bc7d64a650a370190dbab058e927aeb6a3bf398947497ae8e1750a3b52cbcdf751d5d9b6a78896313d342d16cbe204613703bb1",
@@ -48,12 +48,12 @@
     "url": "https://cdn.modrinth.com/data/EsYqsGV4/versions/9zKJaj9v/sit%21-1.2.6.4%2B26.3.jar"
   },
   "SoundPhysicsRemastered": {
-    "sha512": "dcd812a812ce04d87dbab0bf24fc42ef6a3ddd8150a98e45c78963bb0bfaf6cba6b9464101cf8a8d4d9551bc4ae0c300913b99715eaff787aba744a3c08317f2",
-    "url": "https://cdn.modrinth.com/data/qyVF9oeo/versions/29UOgzLw/sound-physics-remastered-fabric-1.5.4%2B26.3.jar"
+    "sha512": "fc3ef434e742216b8f7bd6ba69de83d982e3d7a7494176f2dd96e67eaf705c1bb839f1d775d5e420d39e081e0a5c4d5d4887bbced2966b1e1f4c8a396490861e",
+    "url": "https://cdn.modrinth.com/data/qyVF9oeo/versions/JETFdFk8/sound-physics-remastered-fabric-1.5.5%2B26.3.jar"
   },
   "Tectonic": {
-    "sha512": "e91888863558781746b3708809ae09e67c14bec6cfefd633f1c9eaf2d19ad7dc9a4bcbab6ff25024e33741e8af51579ca0accbd92df66beb855060934f4820dc",
-    "url": "https://cdn.modrinth.com/data/lWDHr9jE/versions/rKBGygwM/tectonic-3.1.0%2Bbeta2-fabric-26.3.jar"
+    "sha512": "b41f97e3d2e4a0b5c3d163abb46cba3779b1d0149737254d31c7abf43c26881f4114ecf1aacd8b3ac2e28aef6661c486ccc530065962ca0f9232de6237640324",
+    "url": "https://cdn.modrinth.com/data/lWDHr9jE/versions/mV39DWj6/tectonic-3.1.0%2Bbeta3-fabric-26.3.jar"
   },
   "Terralith": {
     "sha512": "918b232df7a855bae89c7fa85affb5ce134e236c4726fa14a5bdaa179eb1e010f040a9fa981f006a0e26e421a2a961bc29a75e99a4500fd18361a8ba81478071",
