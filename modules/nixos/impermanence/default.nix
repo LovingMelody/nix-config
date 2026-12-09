@@ -76,6 +76,16 @@ in {
           "/var/lib/systemd/backlight"
           "/var/lib/systemd/rfkill"
           "/var/lib/systemd/linger"
+          (dir "/var/lib/private" "root" "root" "u=rwx,g=,o=")
+          "/var/lib/containers"
+          "/var/lib/fwupd"
+          "/var/lib/upower"
+          "/var/lib/power-profiles-daemon"
+          "/var/lib/tlp"
+          "/var/lib/dhcpcd"
+          "/var/lib/OpenRGB"
+          "/var/lib/udisks2"
+          "/var/lib/plasmalogin"
         ];
         files = [
           "/etc/machine-id"
@@ -109,6 +119,11 @@ in {
         "/etc/asusd/fan_curves.ron"
         # named after the keyboard's usb product id
         "/etc/asusd/aura_19b6.ron"
+      ];
+    })
+    (mkIf config.services.mysql.enable {
+      environment.persistence.${cfg.persistentDirectory}.directories = with config.services.mysql; [
+        (dir dataDir user group "u=rwx,g=,o=")
       ];
     })
     (mkIf config.TM.users.enable {
