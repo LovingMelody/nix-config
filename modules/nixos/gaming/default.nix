@@ -306,6 +306,14 @@ in {
           heroic
           protonplus
           low-latency-layer
+          (prismlauncher.override (o: {
+            additionalLibs =
+              (o.additionalLibs or [])
+              ++ lib.optionals config.TM.vr.enable [
+                openxr-loader
+                xrizer
+              ];
+          }))
         ]);
     };
 
