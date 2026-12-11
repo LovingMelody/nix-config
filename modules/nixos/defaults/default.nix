@@ -266,6 +266,14 @@ fhsenv}/usr/lib64 $out/lib")
                 };
               };
               upower.enable = mkDefault true;
+              # The keyboard with zuiyi64 board reports itself as too many features
+              # This causes games to think that a controller is connected even when it isn't
+              # Has to sort before 70-uaccess, or the device still gets a user ACL.
+              udev.packages = [
+                (pkgs.writeTextDir "lib/udev/rules.d/61-zuiyi64-not-a-joystick.rules" ''
+                  SUBSYSTEM=="input", ATTRS{idVendor}=="feed", ATTRS{idProduct}=="6060", ENV{ID_INPUT_JOYSTICK}=""
+                '')
+              ];
               openssh = mkDefault {
                 enable = true;
                 settings = {
