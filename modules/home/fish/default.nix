@@ -36,10 +36,6 @@ in {
           src = pins."replay.fish";
         }
         {
-          name = "getopts.fish";
-          src = pins."getopts.fish";
-        }
-        {
           name = "done";
           inherit (fishPlugins.done) src;
         }

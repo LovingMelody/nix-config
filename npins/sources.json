@@ -122,19 +122,6 @@
       "url": "https://github.com/garglk/garglk/archive/126276d15528cd1f8bbb17ac7fcddf4e362b1f3a.tar.gz",
       "hash": "sha256-dKmo2sGOiYmdkQfbhq3y54JehOTwGwldX1t4bM8DMyY="
     },
-    "getopts.fish": {
-      "type": "Git",
-      "repository": {
-        "type": "GitHub",
-        "owner": "jorgebucaran",
-        "repo": "getopts.fish"
-      },
-      "branch": "main",
-      "submodules": false,
-      "revision": "e6f87012692088a0a9fea426f08e83001668ce66",
-      "url": "https://github.com/jorgebucaran/getopts.fish/archive/e6f87012692088a0a9fea426f08e83001668ce66.tar.gz",
-      "hash": "sha256-vlIXBWCQrz2ZlxPhi2/+gweKnT6pcMQQ2NYlysqn7ig="
-    },
     "gposingway": {
       "type": "Git",
       "repository": {
