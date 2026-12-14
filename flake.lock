@@ -389,11 +389,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1783378159,
-        "narHash": "sha256-P7f71BGiR1qi2jZvL6shfAms/7vuVjdcrO1uSn0bYoc=",
+        "lastModified": 1797275741,
+        "narHash": "sha256-PZjz2PsYeE85JN9pGDZbWkynD40Oy+54g+yj5JSrg9s=",
         "owner": "LovingMelody",
         "repo": "ini-merger",
-        "rev": "d7266084488a8d381a0c27f6f7110f9a0b0a58b5",
+        "rev": "1cffb3192841de2917a39b18ede70ec30f1365f5",
         "type": "github"
       },
       "original": {
