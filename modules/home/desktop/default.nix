@@ -35,7 +35,16 @@ in {
       };
       nixcord = {
         enable = true;
-        discord.vencord.enable = true;
+        discord = {
+          enable = false;
+          vencord.enable = false;
+          phoenix = {
+            enable = true;
+            sunbird = {
+              enable = true;
+            };
+          };
+        };
       };
       alacritty.enable = true;
       vivaldi = {
