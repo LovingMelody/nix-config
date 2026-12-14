@@ -364,13 +364,6 @@
         flake-compat.follows = "flake-compat";
       };
     };
-    moonlight-mod = {
-      url = "github:moonlight-mod/moonlight";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-        flake-compat.follows = "flake-compat";
-      };
-    };
     robotnix = {
       url = "github:nix-community/robotnix";
       inputs = {

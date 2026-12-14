@@ -484,29 +484,6 @@
         "type": "github"
       }
     },
-    "moonlight-mod": {
-      "inputs": {
-        "flake-compat": [
-          "flake-compat"
-        ],
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1793205548,
-        "narHash": "sha256-E51fkzzqe1nZt3S/9f0zJWEo5XKQ23A7Bllqrd/Cndc=",
-        "owner": "moonlight-mod",
-        "repo": "moonlight",
-        "rev": "649f96a05468a238c9f021021b4993036ca75b0f",
-        "type": "github"
-      },
-      "original": {
-        "owner": "moonlight-mod",
-        "repo": "moonlight",
-        "type": "github"
-      }
-    },
     "niri": {
       "inputs": {
         "nixpkgs": [
@@ -1210,7 +1187,6 @@
         "ini-merger": "ini-merger",
         "lanzaboote": "lanzaboote",
         "lix": "lix",
-        "moonlight-mod": "moonlight-mod",
         "niri": "niri",
         "nix-citizen": "nix-citizen",
         "nix-gaming": "nix-gaming",

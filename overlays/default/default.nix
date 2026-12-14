@@ -57,7 +57,6 @@ in
       });
     npins = pinnedOverlay (final.callPackage "${evalPins.npins}/npins.nix" {}) evalPins.npins null;
     inherit (inputs.nixpkgs-using.packages.${final.stdenv.hostPlatform.system}) nixpkgs-using;
-    inherit (inputs.moonlight-mod.packages.${final.stdenv.hostPlatform.system}) moonlight;
     osm-gps-map = prev.osm-gps-map.overrideAttrs (o: {
       buildInputs = o.buildInputs ++ [final.gtk-doc];
       nativeBuildInputs = (o.nativeBuildInputs or []) ++ [final.autoreconfHook];
