@@ -1022,11 +1022,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797175686,
-        "narHash": "sha256-wAVd/VM6MDwginT2w/jldBYP8Bf00wQDEThIZ3ZpSzQ=",
+        "lastModified": 1797251996,
+        "narHash": "sha256-ZkSICf3zMiBO1IuXK5FzhYcTCWy9A+PHte/qoG+k7nQ=",
         "owner": "nix-community",
         "repo": "nixpkgs-xr",
-        "rev": "a2e39a5ac290ffecb5c0761637b5ab9d5e7f4178",
+        "rev": "d87d1a9430df2c0d97c982e8c507e2b90f6d44b5",
         "type": "github"
       },
       "original": {
