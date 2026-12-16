@@ -804,11 +804,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797323320,
-        "narHash": "sha256-8qJqPrX1h8g39GrcanZT6fGuDvFNPUciTb8TzhPVaFg=",
+        "lastModified": 1797437243,
+        "narHash": "sha256-9jr500PDgAlodLBnGuRQusSM2udNNDX7GiFE6SDS7Qs=",
         "owner": "4evy",
         "repo": "nixcord",
-        "rev": "30e741a8dd6d9ea918a99f66389b17612e134145",
+        "rev": "a3d77ba1694860ca4b1f66b207fab5452cec89b3",
         "type": "github"
       },
       "original": {
