@@ -61,9 +61,9 @@
       },
       "branch": "master",
       "submodules": true,
-      "revision": "ddc4e6347894838b6ea21f0b4204752bf567a18e",
+      "revision": "1e0dc821639b505bd0a950e37074eb3a5d32efd0",
       "url": null,
-      "hash": "sha256-o+wlvJsxrkPSV1zOZRdbLm4YWEJ6RPh/8YjmBp0NEyY="
+      "hash": "sha256-G6N6c/+lalNV1Bu0Y1KMJtXKSTx2jB9Hmyn2r0GScmw="
     },
     "easyeffects": {
       "type": "Git",
@@ -173,9 +173,9 @@
       },
       "branch": "main",
       "submodules": false,
-      "revision": "d52b0186b01ecb2165f27bf837e25cbb2d61b3fe",
-      "url": "https://gitlab.freedesktop.org/api/v4/projects/mesa%2Fmesa/repository/archive.tar.gz?sha=d52b0186b01ecb2165f27bf837e25cbb2d61b3fe",
-      "hash": "sha256-nvwC6vwtUblcPoMj//2/UEIxewDBetwSXRNEjiH3Eoo="
+      "revision": "bb5d40a785fe25761e8f559d68281e1b18565a20",
+      "url": "https://gitlab.freedesktop.org/api/v4/projects/mesa%2Fmesa/repository/archive.tar.gz?sha=bb5d40a785fe25761e8f559d68281e1b18565a20",
+      "hash": "sha256-esJzEx8J3yDUjz8HDah+zuytecOy6lTEBiJDJJWVuEo="
     },
     "mpv": {
       "type": "Git",
@@ -199,9 +199,9 @@
       },
       "branch": "master",
       "submodules": false,
-      "revision": "ed462b0d2004ab6ea8f0326f0c473897dd2c6fc3",
-      "url": "https://github.com/NixOS/nixpkgs/archive/ed462b0d2004ab6ea8f0326f0c473897dd2c6fc3.tar.gz",
-      "hash": "sha256-5svIkVXQoIdHDbcGYMBieNXB5hIDArhJoKbqpLxKrrE="
+      "revision": "6ca3e53ddf2deee6c8d8b2b1bf03b7b16b184245",
+      "url": "https://github.com/NixOS/nixpkgs/archive/6ca3e53ddf2deee6c8d8b2b1bf03b7b16b184245.tar.gz",
+      "hash": "sha256-5n6PYtA1mYr9qsxPKaadVnIaTIOR26aneC8u+rCOsDE="
     },
     "npins": {
       "type": "GitRelease",
@@ -255,9 +255,9 @@
       },
       "branch": "main",
       "submodules": false,
-      "revision": "a44db040abf7fb925d2d99c35ac32557d1b37f1b",
-      "url": "https://github.com/royshil/obs-backgroundremoval/archive/a44db040abf7fb925d2d99c35ac32557d1b37f1b.tar.gz",
-      "hash": "sha256-SnK2jnpvLDVYQrhG0bBGysRUYEg0T0+bY24PXkmp5hM="
+      "revision": "ab1b5c38317780e509deb271e9946cd8ae3370c6",
+      "url": "https://github.com/royshil/obs-backgroundremoval/archive/ab1b5c38317780e509deb271e9946cd8ae3370c6.tar.gz",
+      "hash": "sha256-BoDVbz/016IEOjZmsHCCJ1TfG769QP9s4XtaZyiJcmE="
     },
     "obs-image-reaction": {
       "type": "Git",
