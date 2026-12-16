@@ -173,9 +173,9 @@
       },
       "branch": "main",
       "submodules": false,
-      "revision": "bb5d40a785fe25761e8f559d68281e1b18565a20",
-      "url": "https://gitlab.freedesktop.org/api/v4/projects/mesa%2Fmesa/repository/archive.tar.gz?sha=bb5d40a785fe25761e8f559d68281e1b18565a20",
-      "hash": "sha256-esJzEx8J3yDUjz8HDah+zuytecOy6lTEBiJDJJWVuEo="
+      "revision": "69fc6b4139ee2a7ebcd4bba30d269bd91f2a4ffd",
+      "url": "https://gitlab.freedesktop.org/api/v4/projects/mesa%2Fmesa/repository/archive.tar.gz?sha=69fc6b4139ee2a7ebcd4bba30d269bd91f2a4ffd",
+      "hash": "sha256-657FjgsNm94OxsEqpahOaQtBaDNQpgOoCKS78gNNqcM="
     },
     "mpv": {
       "type": "Git",
@@ -199,9 +199,9 @@
       },
       "branch": "master",
       "submodules": false,
-      "revision": "6ca3e53ddf2deee6c8d8b2b1bf03b7b16b184245",
-      "url": "https://github.com/NixOS/nixpkgs/archive/6ca3e53ddf2deee6c8d8b2b1bf03b7b16b184245.tar.gz",
-      "hash": "sha256-5n6PYtA1mYr9qsxPKaadVnIaTIOR26aneC8u+rCOsDE="
+      "revision": "42e5d332f2457f25bf8b2544dd1d9d1fcbd70fba",
+      "url": "https://github.com/NixOS/nixpkgs/archive/42e5d332f2457f25bf8b2544dd1d9d1fcbd70fba.tar.gz",
+      "hash": "sha256-yPfWufA5BaGQ1oaGCcQy4Xvm2IzyFaHQ9mNzwG5zG5I="
     },
     "npins": {
       "type": "GitRelease",
