@@ -22,9 +22,9 @@
       },
       "branch": "master",
       "submodules": false,
-      "revision": "8f8ba9553e088de0aafcaedc973f8921eda86cdb",
-      "url": "https://github.com/cachyos/kernel-patches/archive/8f8ba9553e088de0aafcaedc973f8921eda86cdb.tar.gz",
-      "hash": "sha256-CVkCOr48oNBk+JBDS/3y44Wkc1rm7d77y+6YjXpFxts="
+      "revision": "fcb48826ced6344915f3445013be05ba21f72aa8",
+      "url": "https://github.com/cachyos/kernel-patches/archive/fcb48826ced6344915f3445013be05ba21f72aa8.tar.gz",
+      "hash": "sha256-0/6woiBGkzi2KcO9rok0VWgCbgE8Nhs25Z9IQ4ErGZ0="
     },
     "dxvk": {
       "type": "Git",
@@ -74,9 +74,9 @@
       },
       "branch": "master",
       "submodules": false,
-      "revision": "9a025c6a4f8613159cac1ba568b1c6ef688daca9",
-      "url": "https://github.com/wwmm/easyeffects/archive/9a025c6a4f8613159cac1ba568b1c6ef688daca9.tar.gz",
-      "hash": "sha256-VKV+r1OiRl5CTJQwWTROmSVotr3vacTv+VfdDA0OI8o="
+      "revision": "b1b3e7d40f8701530109154a2cdcad788e65db5b",
+      "url": "https://github.com/wwmm/easyeffects/archive/b1b3e7d40f8701530109154a2cdcad788e65db5b.tar.gz",
+      "hash": "sha256-2npyzlQDzslxp3ov1WgTCoxSLNgcypR1EX5jyHhkRy4="
     },
     "gallery-dl": {
       "type": "Git",
@@ -88,9 +88,9 @@
       },
       "branch": "master",
       "submodules": false,
-      "revision": "acda5753325bb410c97bb7793113f837619c2fdb",
-      "url": "https://codeberg.org/mikf/gallery-dl/archive/acda5753325bb410c97bb7793113f837619c2fdb.tar.gz",
-      "hash": "sha256-kbb0gCaf79igU5nYdU27tx9xL5oF0BJoNhQkTRKxK3A="
+      "revision": "b9e02b81bbfef8dcb1db658156503a6e41d4a800",
+      "url": "https://codeberg.org/mikf/gallery-dl/archive/b9e02b81bbfef8dcb1db658156503a6e41d4a800.tar.gz",
+      "hash": "sha256-QNRYROr+/HNcHlruC/nTOOeLApSHd8q1spZj3mHqvyE="
     },
     "gallery-dl-stable": {
       "type": "GitRelease",
@@ -173,9 +173,9 @@
       },
       "branch": "main",
       "submodules": false,
-      "revision": "138e67accd601f4155c2668a806114cf3221e78a",
-      "url": "https://gitlab.freedesktop.org/api/v4/projects/mesa%2Fmesa/repository/archive.tar.gz?sha=138e67accd601f4155c2668a806114cf3221e78a",
-      "hash": "sha256-aIgZfjWrfv9WNjrNOZddO2qljBFjlJ0DFu/R4BzxbLc="
+      "revision": "b5fa528e7454ef627760bf24ade1743848e88271",
+      "url": "https://gitlab.freedesktop.org/api/v4/projects/mesa%2Fmesa/repository/archive.tar.gz?sha=b5fa528e7454ef627760bf24ade1743848e88271",
+      "hash": "sha256-kCMEUEmkAoSXQy2HRqMkaiiq7cFs5ne884tr6g1NJ2E="
     },
     "mpv": {
       "type": "Git",
@@ -199,9 +199,9 @@
       },
       "branch": "master",
       "submodules": false,
-      "revision": "6769eeb3abfe52dea7577fec0d0735e1425ddaec",
-      "url": "https://github.com/NixOS/nixpkgs/archive/6769eeb3abfe52dea7577fec0d0735e1425ddaec.tar.gz",
-      "hash": "sha256-CM6RyLSeSMkeKF5oiH79t3nBGmgF0mpKzbCdq61GN3o="
+      "revision": "6dd051a6e98d636f493db8274ec3b7b38e8494bc",
+      "url": "https://github.com/NixOS/nixpkgs/archive/6dd051a6e98d636f493db8274ec3b7b38e8494bc.tar.gz",
+      "hash": "sha256-WcuW1RxGgij9kSoryM8t3XeUgFtjSP/A6vLI+Wt8dnk="
     },
     "npins": {
       "type": "GitRelease",
@@ -255,9 +255,9 @@
       },
       "branch": "main",
       "submodules": false,
-      "revision": "603dc2eef5e0bfb6cc16966660a6dd213e602aeb",
-      "url": "https://github.com/royshil/obs-backgroundremoval/archive/603dc2eef5e0bfb6cc16966660a6dd213e602aeb.tar.gz",
-      "hash": "sha256-WngyFiutjWTBjj8th/7+IDkQ6ELiahjLjhQt2KfN4+s="
+      "revision": "436426a626a6b81d372c95587e30a8e28f9c83c7",
+      "url": "https://github.com/royshil/obs-backgroundremoval/archive/436426a626a6b81d372c95587e30a8e28f9c83c7.tar.gz",
+      "hash": "sha256-WzTG1L+CNLYZaajlSCiErkw2T3ULiZ8vA5fd8vqWQmw="
     },
     "obs-image-reaction": {
       "type": "Git",
