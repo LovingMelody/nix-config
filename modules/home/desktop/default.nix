@@ -40,9 +40,7 @@ in {
           vencord.enable = false;
           phoenix = {
             enable = true;
-            sunbird = {
-              enable = true;
-            };
+            clientMod = "sunbird";
           };
         };
       };
