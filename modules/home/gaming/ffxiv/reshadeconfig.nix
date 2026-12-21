@@ -14,7 +14,7 @@
   PresetPath = windowsSep "Z:${config.home.homeDirectory}/.xlcore/ffxiv/game/reshade-presets/${cfg.reshade.defaultPreset}";
 
   copyFont = font:
-  # ReShade needs an exact path to the font's .ttf
+    # ReShade needs an exact path to the font's .ttf
     pkgs.runCommandLocal "reshade-stylix.ttf"
     {FONTCONFIG_FILE = pkgs.makeFontsConf {fontDirectories = [font.package];};}
     ''

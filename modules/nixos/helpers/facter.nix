@@ -116,10 +116,11 @@ in {
       network = {inherit interfaces;};
       # mt7925e/ath12k only exist for wifi 7 cards, intel uses iwlwifi for everything so go by id:
       # mt7925, mt7927, intel be200, qualcomm wcn785x
-      wifi7 = any (c:
-        elem (c.driver or null) ["mt7925e" "ath12k"]
-        || elem "${c.vendor.hex or ""}:${c.device.hex or ""}" ["14c3:7925" "14c3:7927" "8086:272b" "17cb:1107"])
-      (hw.network_controller or []);
+      wifi7 =
+        any (c:
+          elem (c.driver or null) ["mt7925e" "ath12k"]
+          || elem "${c.vendor.hex or ""}:${c.device.hex or ""}" ["14c3:7925" "14c3:7927" "8086:272b" "17cb:1107"])
+        (hw.network_controller or []);
       nvme = any (d: (d.driver or null) == "nvme") (hw.disk or []);
       baremetal = detected.virtualisation.none.enable;
       cpu = {
