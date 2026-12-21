@@ -1,7 +1,6 @@
 {
   lib,
   inputs,
-  config,
   pkgs,
   ...
 }: {
@@ -72,9 +71,6 @@
       enable = true;
       autoStart = false;
     };
-  };
-  environment.sessionVariables = lib.mkIf config.programs.gamemode.enable {
-    GAMEMODERUNEXEC = lib.mkIf config.hardware.nvidia.prime.offload.enableOffloadCmd "nvidia-offload";
   };
   topology.self.interfaces.wlp2s0.network = "home";
 }
