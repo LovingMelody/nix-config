@@ -37,9 +37,10 @@ in
       config.allowUnfree = true;
     };
   in {
-    # Firefox/Thunderbird only use onnxruntime for local ML features (translations etc.), and
-    # with cudaSupport its CUDA/OpenVINO chain changes every hash, forcing a source build.
-    inherit (pkgsNoCuda) firefox-unwrapped thunderbird-unwrapped;
+    # Firefox/Thunderbird only use onnxruntime for local ML features (translations etc.) and gimp
+    # only gets cuda through suitesparse/opencv. With cudaSupport those chains change every hash,
+    # forcing a source build.
+    inherit (pkgsNoCuda) firefox-unwrapped thunderbird-unwrapped gimp3-with-plugins;
 
     inherit
       (fast)
