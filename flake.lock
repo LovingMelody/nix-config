@@ -520,11 +520,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797196822,
-        "narHash": "sha256-ljDTpFCK2luBGHhESLZZ4aD0SXlRHB5KBM/P8vUPOI8=",
+        "lastModified": 1797892771,
+        "narHash": "sha256-JmTSUZAV5fgXBz9IBcE3X+OeHH2yHP9yoKaRZIjFMqI=",
         "owner": "LovingMelody",
         "repo": "nix-citizen",
-        "rev": "d6338920e269555ba33cf927024702d8a74730cd",
+        "rev": "208091966e648428dc5d48bd728e7ef31fd43d50",
         "type": "github"
       },
       "original": {
