@@ -77,6 +77,8 @@ in {
           limine.enable = false;
           chromium.enable = config.TM.isGui;
           qt.enable = true;
+          # home-manager installs the style
+          gtksourceview.enable = false;
         };
       };
     }
