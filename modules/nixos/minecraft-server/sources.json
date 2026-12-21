@@ -12,12 +12,12 @@
     "url": "https://cdn.modrinth.com/data/VSNURh3q/versions/uJXIGMNg/c2me-fabric-mc26.3-0.4.2-alpha.0.126.jar"
   },
   "FabricAPI": {
-    "sha512": "a6ac1670aedadd2abd16c50f96f9df762c4ad91755beadebac0e7f7b4fe000ddcb36b166825e10ba1b4049ec2547facc15320d03c7d8303768a7f2cf3af83f6f",
-    "url": "https://cdn.modrinth.com/data/P7dR8mSH/versions/wlxCP3za/fabric-api-0.169.4%2B26.3.jar"
+    "sha512": "a6788f663f7ab3744611952a1515d61373beb09d8db2f2646003c0260773da8300f6081eb8b67d485a2a7472b42093b85fb8fade63c4cd0284e24c755c49e854",
+    "url": "https://cdn.modrinth.com/data/P7dR8mSH/versions/uim1dISX/fabric-api-0.170.0%2B26.3.jar"
   },
   "Gyser": {
-    "sha512": "3cdb90829f8923ec6a78c48e26a624d0cc9ac89b6acd3dc4139f48cf2b8a4dc3fbd2ecfe067dc22c4643fd1fcebc873eef3d23ea3916ad9e576473aa92ffe9c7",
-    "url": "https://cdn.modrinth.com/data/wKkoqHrH/versions/6cZsfhYK/Geyser-Fabric-2.12.2-b1338.jar"
+    "sha512": "32a69aec6cdc99e45bcd2c40863a103878f6f06a5e5b3633325afe0ae0dd5cc84207952b6ae901db345d0c59db4eb788969d029095d47152f5427043acae1773",
+    "url": "https://cdn.modrinth.com/data/wKkoqHrH/versions/lynfGtak/Geyser-Fabric-2.12.2-b1350.jar"
   },
   "Incendium": {
     "sha512": "9be3c614a6abd0d4b71c885cf7823cf4dc6252b006b4a1645a5f8319017275634b9baa22413fcb5f1664eb26a973c73b0439ca6d24669e34ae37965313fbd574",
