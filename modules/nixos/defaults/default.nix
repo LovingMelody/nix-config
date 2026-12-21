@@ -118,8 +118,8 @@ in
                   pkgs.lazygit
                   pkgs.nyaa
                 ]
-                ++ optional config.TM.isGui pkgs.ffmpeg_8-full
-                ++ optional (!config.TM.isGui) pkgs.ffmpeg_8-headless;
+                ++ optional config.TM.isGui pkgs.ffmpeg-full
+                ++ optional (!config.TM.isGui) pkgs.ffmpeg-headless;
               etc.FLAKE_CURRENT_COMMIT = {
                 text = "${config.system.configurationRevision}";
               };
