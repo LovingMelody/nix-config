@@ -37,7 +37,6 @@ in {
         enable = true;
         discord = {
           enable = false;
-          vencord.enable = false;
           phoenix = {
             enable = true;
             clientMod = "sunbird";
