@@ -93,6 +93,7 @@ in {
         haruna
         protonmail-desktop
         protonmail-bridge-gui
+        kdePackages.filelight
       ];
     };
     fonts.fontconfig.enable = true;
