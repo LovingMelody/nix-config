@@ -90,6 +90,7 @@ in {
         yazi.enable = false;
         alacritty.enable = config.TM.isGui;
         hyprland.enable = false;
+        river.enable = false;
         mako.enable = false;
         swaylock.enable = false;
         kde.enable = config.TM.isGui;
