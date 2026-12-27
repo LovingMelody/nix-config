@@ -8,16 +8,16 @@
     "url": "https://cdn.modrinth.com/data/9s6osm5g/versions/vlfDgGDj/cloth-config-fabric-26.3.172.jar"
   },
   "ConcurrentChunkManagementEngine": {
-    "sha512": "7667ed154f2115ea8076e0a25c5850f8224c4cbe0e899f236f1cc0528a772fdb9bd0c870f065af973fcfe39ddcb1f90464cdf1ad9e2c84a30e7e5e08e730fec5",
-    "url": "https://cdn.modrinth.com/data/VSNURh3q/versions/uJXIGMNg/c2me-fabric-mc26.3-0.4.2-alpha.0.126.jar"
+    "sha512": "1212bbb3f9c82ef3357a49200662ab3226410d74462a32d2fc3f6edeb1300dca75d32853ae9edd057f7aa9850ef13fee58b5fd1141d322ab13bcadaad2f08818",
+    "url": "https://cdn.modrinth.com/data/VSNURh3q/versions/JlCCrfKD/c2me-fabric-mc26.3-0.4.2-alpha.0.134.jar"
   },
   "FabricAPI": {
     "sha512": "a6788f663f7ab3744611952a1515d61373beb09d8db2f2646003c0260773da8300f6081eb8b67d485a2a7472b42093b85fb8fade63c4cd0284e24c755c49e854",
     "url": "https://cdn.modrinth.com/data/P7dR8mSH/versions/uim1dISX/fabric-api-0.170.0%2B26.3.jar"
   },
   "Gyser": {
-    "sha512": "32a69aec6cdc99e45bcd2c40863a103878f6f06a5e5b3633325afe0ae0dd5cc84207952b6ae901db345d0c59db4eb788969d029095d47152f5427043acae1773",
-    "url": "https://cdn.modrinth.com/data/wKkoqHrH/versions/lynfGtak/Geyser-Fabric-2.12.2-b1350.jar"
+    "sha512": "af93af473a6b3aeae0eeb8d1bf508868461b5fd9df72de6a2875c80ddc977b51dd22a906ee6cb60dab67c471182048dd559cc65dc14a7aaef3c0249d247d68bb",
+    "url": "https://cdn.modrinth.com/data/wKkoqHrH/versions/IxhxsJW9/Geyser-Fabric-2.12.2-b1352.jar"
   },
   "Incendium": {
     "sha512": "9be3c614a6abd0d4b71c885cf7823cf4dc6252b006b4a1645a5f8319017275634b9baa22413fcb5f1664eb26a973c73b0439ca6d24669e34ae37965313fbd574",
