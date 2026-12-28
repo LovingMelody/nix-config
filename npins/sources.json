@@ -74,9 +74,9 @@
       },
       "branch": "master",
       "submodules": false,
-      "revision": "50aa2a30fb08d437ea6465360e92c16632667611",
-      "url": "https://github.com/wwmm/easyeffects/archive/50aa2a30fb08d437ea6465360e92c16632667611.tar.gz",
-      "hash": "sha256-k4BstmVxQ3+3cfPhMMFKrg8jh6x2qoC99CqBpToFaXQ="
+      "revision": "6f1d842ffc63792ac32bf711b41432bdec9d629a",
+      "url": "https://github.com/wwmm/easyeffects/archive/6f1d842ffc63792ac32bf711b41432bdec9d629a.tar.gz",
+      "hash": "sha256-X4I/DNeVHrAmbAbtUdXdyfKsVjE+Kji/l/fmLayI0ZA="
     },
     "gallery-dl": {
       "type": "Git",
@@ -173,9 +173,9 @@
       },
       "branch": "main",
       "submodules": false,
-      "revision": "6bdce2d3e53f35b3bed209688bffe83c0757b272",
-      "url": "https://gitlab.freedesktop.org/api/v4/projects/mesa%2Fmesa/repository/archive.tar.gz?sha=6bdce2d3e53f35b3bed209688bffe83c0757b272",
-      "hash": "sha256-SV7jvLxhcK5VeeyccPRiHhH0aqUVjZgfxvFqio3xHw8="
+      "revision": "3942883ac0861246d0e275082177530b51612afc",
+      "url": "https://gitlab.freedesktop.org/api/v4/projects/mesa%2Fmesa/repository/archive.tar.gz?sha=3942883ac0861246d0e275082177530b51612afc",
+      "hash": "sha256-BHgFq1qLmSZsv5v8ldyJelYfbmQCelsNw6D41RBI2vo="
     },
     "mpv": {
       "type": "Git",
@@ -186,9 +186,9 @@
       },
       "branch": "master",
       "submodules": false,
-      "revision": "5338090dfa2481ae6097ec998b514516c5bd3f7c",
-      "url": "https://github.com/mpv-player/mpv/archive/5338090dfa2481ae6097ec998b514516c5bd3f7c.tar.gz",
-      "hash": "sha256-G1IvDSWE4zvphwu74tilK6O7a16eonKMEVHhRDj7nlo="
+      "revision": "ec8b33a694830f50e9eb77e98de522963db94eb4",
+      "url": "https://github.com/mpv-player/mpv/archive/ec8b33a694830f50e9eb77e98de522963db94eb4.tar.gz",
+      "hash": "sha256-moJ6+ZckHCmqXDE4UDFoD3Gq9iyZvJjnG5pWw2BUJ/o="
     },
     "nixpkgs-fast": {
       "type": "Git",
@@ -199,9 +199,9 @@
       },
       "branch": "master",
       "submodules": false,
-      "revision": "b4d792329270d90bd2e91b866b52715010b74fa5",
-      "url": "https://github.com/NixOS/nixpkgs/archive/b4d792329270d90bd2e91b866b52715010b74fa5.tar.gz",
-      "hash": "sha256-NMHkbZuMpE+vxRuIB2E9hOCMabh3rFwjpDKC3ScX6Jc="
+      "revision": "60c7000be43b5a44569b60beb959b290796df5af",
+      "url": "https://github.com/NixOS/nixpkgs/archive/60c7000be43b5a44569b60beb959b290796df5af.tar.gz",
+      "hash": "sha256-soOD/jEJg6Lql2d2NUAEGKYfFSIUOdgxEafTRl1Gjdc="
     },
     "npins": {
       "type": "GitRelease",
