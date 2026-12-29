@@ -77,6 +77,7 @@ in {
       in
         colors.colors // {inherit (colors) ansiColors;};
       readOnly = true;
+      description = "Colors of the active Catppuccin flavor (hex & rgb), for modules that theme things by hand";
     };
     enable = mkDisableTarget "Enable Styling" ["styles" "enable"];
     flavor = mkOption {
@@ -130,58 +131,70 @@ in {
         package = mkOption {
           type = lib.types.package;
           default = fromOS ["styles" "fonts" "serif" "package"] pkgs.inter;
+          description = "Package providing the serif font";
         };
         name = mkOption {
           type = lib.types.str;
           default = fromOS ["styles" "fonts" "serif" "name"] "Inter";
+          description = "Name of the serif font";
         };
       };
       sansSerif = {
         package = mkOption {
           type = lib.types.package;
           default = fromOS ["styles" "fonts" "sansSerif" "package"] cfg.fonts.serif.package;
+          description = "Package providing the sans-serif font, same as serif by default";
         };
         name = mkOption {
           type = lib.types.str;
           default = fromOS ["styles" "fonts" "sansSerif" "name"] cfg.fonts.serif.name;
+          description = "Name of the sans-serif font, same as serif by default";
         };
       };
       emoji = {
         package = mkOption {
           type = lib.types.package;
           default = fromOS ["styles" "fonts" "emoji" "package"] pkgs.noto-fonts-color-emoji;
+          description = "Package providing the emoji font";
         };
         name = mkOption {
           type = lib.types.str;
           default = fromOS ["styles" "fonts" "emoji" "name"] "Noto Color Emoji";
+          description = "Name of the emoji font";
         };
       };
       monospace = {
         package = mkOption {
           type = lib.types.package;
           default = fromOS ["styles" "fonts" "monospace" "package"] pkgs.nerd-fonts.caskaydia-cove;
+          description = "Package providing the monospace font";
         };
         name = mkOption {
           type = lib.types.str;
           default = fromOS ["styles" "fonts" "monospace" "name"] "CaskaydiaCove Nerd Font";
+          description = "Name of the monospace font";
         };
       };
       sizes = {
         terminal = mkOption {
           type = lib.types.int;
           default = fromOS ["styles" "fonts" "sizes" "terminal"] 18;
+          description = "Font size (pt) in terminals & text editors";
         };
         desktop = mkOption {
           type = lib.types.int;
           default = fromOS ["styles" "fonts" "sizes" "desktop"] 14;
+          description = "Font size (pt) in window titles, bars & other desktop widgets";
         };
         applications = mkOption {
           type = lib.types.int;
           default = fromOS ["styles" "fonts" "sizes" "applications"] 16;
+          description = "Font size (pt) in applications";
         };
         popups = mkOption {
           type = lib.types.int;
           default = fromOS ["styles" "fonts" "sizes" "popups"] 12;
+          description = "Font size (pt) in notifications & popups";
         };
       };
     };

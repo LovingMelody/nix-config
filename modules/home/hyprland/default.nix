@@ -32,23 +32,26 @@ in {
       };
     enableHDR = mkEnableOption "Enable HDR" // {default = config.TM.hasHDRDisplay;};
     extraAutoStart = mkOption {
-      # List of strings
       type = types.listOf types.str;
       default = fromOS ["desktop" "hyprland" "extraAutoStart"] [];
+      description = "Extra commands to run once when Hyprland starts (exec-once)";
     };
     extraSettings = mkOption {
       type = types.attrs;
       default = fromOS ["desktop" "hyprland" "extraSettings"] {};
+      description = "Extra Hyprland settings, merged with the ones from this module";
     };
     package = mkOption {
       type = types.package;
       default = osConfig.programs.hyprland.package or pkgs.hyprland;
+      description = "Hyprland package, same as the system's by default";
     };
     portalPackage = mkOption {
       type = types.package;
       default =
         osConfig.programs.hyprland.portalPackage
         or pkgs.xdg-desktop-portal-hyprland;
+      description = "Hyprland's XDG portal package, same as the system's by default";
     };
   };
 

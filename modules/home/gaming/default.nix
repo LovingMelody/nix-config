@@ -33,10 +33,12 @@ in {
       package32 = mkOption {
         type = lib.types.package;
         default = pkgs.dxvk-nvapi-w32;
+        description = "32 bit dxvk-nvapi, linked to ~/.config/dxvk-nvapi/x32";
       };
       package64 = mkOption {
         type = lib.types.package;
         default = pkgs.dxvk-nvapi-w64;
+        description = "64 bit dxvk-nvapi, linked to ~/.config/dxvk-nvapi/x64";
       };
       smartLink = mkEnableOption "Smartly link nvapi to wine & ${config.home.homeDirectory}/Games" // {default = cfg.dxvk-nvapi.enable;};
     };
@@ -45,6 +47,7 @@ in {
       package = mkOption {
         type = lib.types.package;
         default = pkgs.wineprefix-preparer; #-git;
+        description = "Package that prepares the prefixes, run with WINEPREFIX set to each path";
       };
       paths = mkOption {
         type = lib.types.attrsOf lib.types.str;

@@ -20,6 +20,7 @@ in {
           inherit (info) url hash;
         };
       readOnly = true;
+      description = "WiVRn APK for the headset, same version as the server. Updated by update-script.sh";
     };
   };
 

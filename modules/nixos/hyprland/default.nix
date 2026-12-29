@@ -15,16 +15,23 @@
 in {
   options.TM.desktop.hyprland = {
     enable = mkEnableOption "hyprland";
-    package = mkOption {default = pkgs.hyprland;};
-    portalPackage = mkOption {default = pkgs.xdg-desktop-portal-hyprland;};
+    package = mkOption {
+      default = pkgs.hyprland;
+      description = "Hyprland package";
+    };
+    portalPackage = mkOption {
+      default = pkgs.xdg-desktop-portal-hyprland;
+      description = "Hyprland's XDG portal package";
+    };
     extraAutoStart = mkOption {
-      # List of strings
       type = types.listOf types.str;
       default = [];
+      description = "Extra commands to run once when Hyprland starts, only read by the home module";
     };
     extraSettings = mkOption {
       type = types.attrs;
       default = {};
+      description = "Extra Hyprland settings, only read by the home module";
     };
   };
 

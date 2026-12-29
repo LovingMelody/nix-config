@@ -29,6 +29,7 @@ in {
       user = mkOption {
         type = types.str;
         default = "melody";
+        description = "User allowed to run tailscale without root (--operator)";
       };
     };
     autoConnect = mkEnableOption "Autoconnect to tailscale" // {default = config.TM.knowsHiddenMove;};

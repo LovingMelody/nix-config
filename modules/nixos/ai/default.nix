@@ -25,6 +25,7 @@ in {
       host = mkOption {
         type = types.str;
         default = "127.0.0.1";
+        description = "Address ollama listens on";
       };
       models = mkOption {
         type = types.listOf types.str;
@@ -42,10 +43,12 @@ in {
       port = mkOption {
         type = types.int;
         default = 25398;
+        description = "Port Open WebUI listens on";
       };
       host = mkOption {
         type = types.str;
         default = "127.0.0.1";
+        description = "Address Open WebUI listens on";
       };
       environment = mkOption {
         type = types.attrsOf types.str;
@@ -58,6 +61,7 @@ in {
             then "http://${cfg.ollama.host}:${toString cfg.ollama.port}"
             else "";
         };
+        description = "Environment variables for Open WebUI, setting this replaces the defaults";
       };
     };
   };

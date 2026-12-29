@@ -22,10 +22,12 @@ in {
         "boot"
       ];
       default = "switch";
+      description = "Whether an upgrade applies right away (switch) or on the next boot (boot)";
     };
     dates = mkOption {
       type = types.str;
       default = "daily";
+      description = "When to upgrade, format is {manpage}`systemd.time(7)`";
     };
     allowReboot = mkEnableOption "Allow rebooting for kernel, module or initrd updates";
     randomizedDelaySec = mkOption {
@@ -39,6 +41,7 @@ in {
       default =
         ["-L" "--verbose" "--verbose"]
         ++ lib.optionals (builtins.hasAttr "specialisation" config.environment.etc) ["--specialisation" config.environment.etc.specialisation.text];
+      description = "Flags for nixos-rebuild, setting this replaces the defaults (logging & staying on the current specialisation)";
     };
   };
 
