@@ -28,7 +28,8 @@
     defineModules = type:
       builtins.listToAttrs (map (name: {
         inherit name;
-        value = import "${self}/modules/${type}/${name}";
+        # Paths preserve module locations in diagnostics.
+        value = "${self}/modules/${type}/${name}";
       }) (listdir "${self}/modules/${type}"));
     defineNixpkgs = system:
       import inputs.nixpkgs {
