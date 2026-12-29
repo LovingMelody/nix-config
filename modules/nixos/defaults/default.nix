@@ -293,8 +293,8 @@ fhsenv}/usr/lib64 $out/lib")
                 };
               };
               geoclue2 = {
-                geoProviderUrl = mkDefault "https://beacondb.net/v1/geolocate";
-                submissionUrl = mkDefault "https://beacondb.net/v2/geosubmit";
+                geoProviderUrl = mkDefault "https://api.beacondb.net/v1/geolocate";
+                submissionUrl = mkDefault "https://api.beacondb.net/v2/geosubmit";
                 submissionNick = mkDefault "geoclue";
               };
             };
