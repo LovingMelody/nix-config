@@ -259,19 +259,6 @@
       "url": "https://github.com/royshil/obs-backgroundremoval/archive/3a213237d5d42d3404b9e8ecdc1af41136b5bc0a.tar.gz",
       "hash": "sha256-+tDKXRLu7ORHhItO1stfZbwJnUGERJXpo68dNYhGADA="
     },
-    "obs-image-reaction": {
-      "type": "Git",
-      "repository": {
-        "type": "GitHub",
-        "owner": "ashmanix",
-        "repo": "obs-image-reaction"
-      },
-      "branch": "main",
-      "submodules": false,
-      "revision": "bf804820ff38c9e0b3d4c6244316141cacc63e59",
-      "url": "https://github.com/ashmanix/obs-image-reaction/archive/bf804820ff38c9e0b3d4c6244316141cacc63e59.tar.gz",
-      "hash": "sha256-8+1nta2mcVxUWEh55MRYmVgz/TcX9ks47m+NeTilUrE="
-    },
     "obs-ios-camera-source": {
       "type": "Git",
       "repository": {

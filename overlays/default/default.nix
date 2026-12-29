@@ -225,6 +225,5 @@ in
           CUDA_TOOLKIT_ROOT_DIR = "${final.cudaPackages.cudatoolkit}";
         };
         obs-ios-camera-source = final.callPackage "${self}/packages/obs-ios-camera-source" {inherit pins;};
-        obs-image-reaction = final.callPackage "${self}/packages/obs-image-reaction" {inherit pins;};
       };
   }

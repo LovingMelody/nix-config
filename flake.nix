@@ -151,7 +151,7 @@
         #   nunif-iw3
         #   ;
         inherit (pkgs.kdePackages) qtwebengine;
-        inherit (pkgs.obs-studio-plugins) obs-ios-camera-source; #obs-image-reaction;
+        inherit (pkgs.obs-studio-plugins) obs-ios-camera-source obs-image-reaction;
         topology-map =
           (import inputs.nix-topology {
             inherit pkgs;
