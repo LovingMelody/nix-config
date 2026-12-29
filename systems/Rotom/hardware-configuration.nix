@@ -35,7 +35,6 @@
   # with explicit per-interface declarations with `networking.interfaces.<interface>.useDHCP`.
   networking.useDHCP = lib.mkDefault true;
   networking.hostId = "46dbfa49";
-  # networking.interfaces.enp7s0.useDHCP = lib.mkDefault true;
   TM.simd.arch = "znver2";
   hardware.cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
 }
