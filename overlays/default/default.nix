@@ -76,7 +76,8 @@ in
         "ftbfs_gcc14.patch"
       ];
     gallery-dl = pinnedOverlay prev.gallery-dl pins.gallery-dl-stable null;
-    gallery-dl-unstable = pinnedOverlay final.gallery-dl pins.gallery-dl null;
+    # Version here is the stable one + rev while the package itself reports the next dev version
+    gallery-dl-unstable = (pinnedOverlay final.gallery-dl pins.gallery-dl null).overrideAttrs {dontCheckPythonMetadata = true;};
     yt-dlp = pinnedOverlay prev.yt-dlp pins.yt-dlp pins.yt-dlp.version;
 
     r2modman =
