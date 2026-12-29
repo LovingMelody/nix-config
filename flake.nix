@@ -129,7 +129,6 @@
           rsi-launcher
           wine-astral
           catppuccin-base16
-          # npins
           gargoyle
           gallery-dl
           gallery-dl-unstable
@@ -144,14 +143,7 @@
           nixpkgs-using
           r2modman
           ;
-        # inherit
-        #   (
-        #     if (pkgs.stdenv.targetPlatform.system == self.nixosConfigurations.Snow.pkgs.stdenv.hostPlatform.system)
-        #     then self.nixosConfigurations.Snow.pkgs
-        #     else pkgs
-        #   )
-        #   nunif-iw3
-        #   ;
+        # nunif-iw3 needs older CUDA libraries (44679cd).
         inherit (pkgs.kdePackages) qtwebengine;
         inherit (pkgs.obs-studio-plugins) obs-ios-camera-source obs-image-reaction;
         topology-map =
