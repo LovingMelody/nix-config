@@ -55,6 +55,9 @@ in {
     serverSocket = "minecraft-server-melody.socket";
     stdinFifo = config.services.minecraft-servers.managementSystem.systemd-socket.stdinSocket.path "melody";
     backupTag = "minecraft-melody";
+    # Only verified snapshots count toward retention.
+    unverifiedTag = "${backupTag}-unverified";
+    suspectTag = "${backupTag}-suspect";
     pruneFunction =
       if cfg.backup.pruneOpts == []
       then ''
@@ -184,7 +187,15 @@ in {
               backup_flags=()
 
               function backup {
-                restic_repo backup --tag ${backupTag} "''${backup_flags[@]}" "$1"
+                restic_repo backup --tag ${unverifiedTag} "''${backup_flags[@]}" "$1"
+              }
+
+              function mark_leftovers_suspect {
+                restic_repo tag --host "$host" --tag ${unverifiedTag} --remove ${unverifiedTag} --add ${suspectTag}
+              }
+
+              function mark_verified {
+                restic_repo tag --host "$host" --tag ${unverifiedTag} --remove ${unverifiedTag} --add ${backupTag}
               }
             ''
             + pruneFunction
@@ -226,14 +237,19 @@ in {
             )
             + ''
 
+              mark_leftovers_suspect
+
+              read_state
+
               if [ "$state" != active ]; then
                 backup_flags=(--skip-if-unchanged)
                 do_backup
 
                 if [ "$(lifecycle)" != "$before" ]; then
-                  echo "${serverService} was started during the upload; a snapshot just made may be inconsistent" >&2
+                  echo "${serverService} was started during the upload; a snapshot just made may be inconsistent and stays unverified" >&2
                   exit 1
                 fi
+                mark_verified
                 exit 0
               fi
 
@@ -259,6 +275,12 @@ in {
               # Bash can enter the EXIT trap with status 0 on SIGTERM.
               trap 'exit 143' HUP INT TERM
 
+              read_state
+              if [ "$state" != active ]; then
+                echo "${serverService} stopped during the warnings, leaving the backup to the next run" >&2
+                exit 1
+              fi
+
               # Arm cleanup before save-off to cover interruptions.
               saving_off=1
               rcon 'save-off'
@@ -280,8 +302,15 @@ in {
 
               do_backup
 
+              # A restart resets save-off and invalidates the snapshot.
+              if [ "$(lifecycle)" != "$before" ]; then
+                echo "${serverService} restarted or changed state during the backup; the snapshot may be inconsistent and stays unverified" >&2
+                exit 1
+              fi
+
               rcon 'save-on'
               saving_off=0
+              mark_verified
               trap - EXIT
               rcon 'say §a§lSUCCESS: §r§aWorld backup complete!'
 
