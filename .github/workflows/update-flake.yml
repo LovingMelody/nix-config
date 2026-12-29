@@ -57,6 +57,14 @@ jobs:
           else
             echo "Wivrn apk update failed, skipping"
           fi
+      - name: Check for changes in CachyOS kernel patches
+        run: |
+          if git diff --exit-code modules/nixos/gaming/cachy-kernel.json; then
+            echo "CachyOS kernel patches not updated"
+          else
+            git add modules/nixos/gaming/cachy-kernel.json
+            git commit -m "Update CachyOS kernel patches"
+          fi
       - run: git pull --rebase --autostash origin sylph-co && git push origin HEAD:sylph-co
   fast-track:
     if: github.event.schedule == '0 6 * * *' || inputs.fast

@@ -13,19 +13,6 @@
       "url": "https://github.com/catppuccin/base16/archive/99aa911b29c9c7972f7e1d868b6242507efd508c.tar.gz",
       "hash": "sha256-HHodDRrlcBVWGE3MN0i6UvUn30zY/JFEbgeUpnZG5C0="
     },
-    "cachy-kernel-patches": {
-      "type": "Git",
-      "repository": {
-        "type": "GitHub",
-        "owner": "cachyos",
-        "repo": "kernel-patches"
-      },
-      "branch": "master",
-      "submodules": false,
-      "revision": "cd5ed777eacadaf8b95e5ca8ed8881aba0453080",
-      "url": "https://github.com/cachyos/kernel-patches/archive/cd5ed777eacadaf8b95e5ca8ed8881aba0453080.tar.gz",
-      "hash": "sha256-ucnx1O3ZFhoNKTbpNe4HiF/mAawdyE+nnRTEhIvbka4="
-    },
     "dxvk": {
       "type": "Git",
       "repository": {

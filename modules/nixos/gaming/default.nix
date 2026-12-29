@@ -15,7 +15,9 @@
     optional
     versions
     ;
-  pins = lib.TM.package-helper.pinsFor pkgs;
+  cachyKernelPatch = pkgs.callPackage ./cachy-kernel-patch.nix {};
+  kernelSeries = versions.majorMinor config.boot.kernelPackages.kernel.version;
+  cachyMatches = versions.majorMinor cachyKernelPatch.version == kernelSeries;
 
   # Laptop & handheld: bump the platform profile while a game runs (Performance on AC,
   # Balanced on battery) and restore whatever was active afterwards.
@@ -150,7 +152,7 @@ in {
   options.TM.gaming = {
     enable = mkEnableOption "gaming specific configs";
     remotePlay = mkEnableOption "remote play (Sunshine & Steam)" // {default = true;};
-    cachyPatches = mkEnableOption "the CachyOS kernel patches";
+    cachyPatches = mkEnableOption "the CachyOS kernel patches, the kernel is then built locally";
     kernel = mkOption {
       type = types.raw;
       default = pkgs.linuxPackages_latest;
@@ -316,14 +318,22 @@ in {
         ]);
     };
 
+    warnings =
+      optional (cfg.cachyPatches && !cachyMatches)
+      "TM.gaming.cachyPatches: pinned for ${cachyKernelPatch.version}, building kernel ${kernelSeries} without them";
+
     boot = {
       kernelPackages = cfg.kernel;
       kernelPatches =
-        optional cfg.cachyPatches
+        optional (cfg.cachyPatches && cachyMatches)
         {
-          name = "0001-cachyos-base-all";
-          patch = "${pins.cachy-kernel-patches}/${versions.majorMinor config.boot.kernelPackages.kernel.version}/all/0001-cachyos-base-all.patch";
+          name = "cachyos";
+          patch = cachyKernelPatch;
+          # In-tree copy clashes with the v4l2loopback module package
+          structuredExtraConfig.V4L2_LOOPBACK = lib.kernel.no;
         };
+      # Avoid excessive swapping with defer+madvise (CachyOS-Settings#344).
+      kernel.sysfs.kernel.mm.transparent_hugepage.defrag = mkIf (cfg.cachyPatches && cachyMatches) "madvise";
     };
 
     hardware = {
