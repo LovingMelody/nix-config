@@ -53,7 +53,7 @@ in {
             };
           };
           swap = {
-            size = "-8G";
+            end = "-8G";
             content = {
               type = "swap";
               randomEncryption = true;
