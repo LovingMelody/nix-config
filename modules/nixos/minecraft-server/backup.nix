@@ -206,9 +206,23 @@ in {
               sleep 1m
               rcon 'say §c§lWARNING: §r§cWorld backup starting NOW!'
 
+              saving_off=0
+              function finish {
+                status=$?
+                if [ "$saving_off" -eq 1 ]; then
+                  rcon 'save-on'
+                fi
+                if [ "$status" -ne 0 ]; then
+                  rcon 'say §c§lERROR: §r§cWorld backup failed'
+                fi
+              }
+              trap finish EXIT
+              # Bash can enter the EXIT trap with status 0 on SIGTERM.
+              trap 'exit 143' HUP INT TERM
+
+              # Arm cleanup before save-off to cover interruptions.
+              saving_off=1
               rcon 'save-off'
-              # Re-enable saving however we exit, including a failed backup
-              trap "rcon save-on" EXIT
 
               # rcon is fire-and-forget (stdin fifo), so wait for the server to
               # log that the flush finished before reading the world files
@@ -221,7 +235,6 @@ in {
               kill "$tail_pid" 2>/dev/null || true
               exec {save_log}<&-
               if [ "$saved" -ne 1 ]; then
-                rcon 'say §c§lERROR: §r§cWorld backup aborted, save did not finish'
                 echo "Timed out waiting for 'save-all flush' to finish" >&2
                 exit 1
               fi
@@ -229,10 +242,14 @@ in {
               do_backup
 
               rcon 'save-on'
+              saving_off=0
               trap - EXIT
               rcon 'say §a§lSUCCESS: §r§aWorld backup complete!'
 
-              prune
+              if ! prune; then
+                rcon 'say §e§lWARNING: §r§eWorld backup saved, but removing old backups failed'
+                exit 1
+              fi
             '';
         };
       };
