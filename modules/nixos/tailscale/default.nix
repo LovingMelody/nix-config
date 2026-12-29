@@ -87,7 +87,7 @@ in {
       (mkIf cfg.autoConnect {
         sops.secrets."${key}" = {
           owner = config.users.users.root.name;
-          reloadUnits = ["tailscale-autoconnect.service"];
+          restartUnits = ["tailscaled-autoconnect.service"];
 
           sopsFile =
             if config.TM.knowsHiddenMove
