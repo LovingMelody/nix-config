@@ -31,7 +31,7 @@
       enable = true;
       autoStart = false;
       eula = true;
-      backup.enable = true; # Currently broken
+      backup.enable = true;
       openFirewall = true;
       worldName = "NewWorld";
     };
