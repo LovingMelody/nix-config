@@ -160,24 +160,54 @@
 
         _nix-ci-promote-task = pkgs.callPackage ./packages/_nix-ci-promote-task {};
       }
-      # Heavy builds as their own ci jobs
+      # Heavy builds as their own ci jobs, so Snow & Vulpix don't both build them
       # These build against Snow for now since Snow & Vulpix follow the same
       # Package set
       // lib.optionalAttrs (pkgs.stdenv.hostPlatform.system == "x86_64-linux") (let
+        inherit (self.nixosConfigurations.Snow) config;
         hostPkgs = self.nixosConfigurations.Snow.pkgs;
       in {
+        _nix-ci-anki = hostPkgs.anki;
+        _nix-ci-bluedevil = hostPkgs.kdePackages.bluedevil;
+        _nix-ci-breeze = hostPkgs.kdePackages.breeze; # brings most of KDE Frameworks 5
+        _nix-ci-bs-manager = hostPkgs.bs-manager;
         _nix-ci-cudnn-frontend = hostPkgs.cudaPackages.cudnn-frontend;
+        _nix-ci-discord-phoenix = config.home-manager.users.melody.programs.nixcord.finalPackage.phoenix; # brings sunbird
+        _nix-ci-easyeffects = hostPkgs.easyeffects;
+        _nix-ci-ffmpeg-full = hostPkgs.ffmpeg-full;
         _nix-ci-firefox = hostPkgs.firefox-unwrapped; # normally from cache.nixos.org, 2h if it ever is not
+        _nix-ci-gimp = hostPkgs.gimp3-with-plugins; # the gmic plugin uses Qt 5
+        _nix-ci-haruna = hostPkgs.haruna;
+        _nix-ci-kdeplasma-addons = hostPkgs.kdePackages.kdeplasma-addons;
+        _nix-ci-kio-extras-kf5 = hostPkgs.kdePackages.kio-extras-kf5;
         _nix-ci-llama-cpp = hostPkgs.llama-cpp;
+        _nix-ci-lsfg-vk = hostPkgs.lsfg-vk;
+        _nix-ci-lsfg-vk-ui = hostPkgs.lsfg-vk-ui;
+        _nix-ci-mumble = hostPkgs.mumble;
+        _nix-ci-nvidia-x11 = config.hardware.nvidia.package;
         _nix-ci-obs-backgroundremoval = hostPkgs.obs-studio-plugins.obs-backgroundremoval;
         _nix-ci-obs-studio = hostPkgs.obs-studio;
         _nix-ci-ollama = hostPkgs.ollama;
         _nix-ci-onnxruntime = hostPkgs.onnxruntime;
         _nix-ci-opencv = hostPkgs.opencv;
         _nix-ci-openvino = hostPkgs.openvino;
+        _nix-ci-plasma-desktop = hostPkgs.kdePackages.plasma-desktop;
+        _nix-ci-plasma-login-manager = hostPkgs.kdePackages.plasma-login-manager;
+        _nix-ci-plasma-workspace = hostPkgs.kdePackages.plasma-workspace; # brings kwin, the other Plasma jobs wait for it
+        _nix-ci-pyqt5 = hostPkgs.python3Packages.pyqt5; # for the anki review-heatmap addon
+        # Every job that uses Qt 5 waits for these three, or each job would build its own.
+        # TM.simd changes qtbase's configure flags, so Qt 5 is never in cache.nixos.org
+        _nix-ci-qt5-qtdeclarative = hostPkgs.libsForQt5.qtdeclarative; # brings qtbase
+        _nix-ci-qt5-qttools = hostPkgs.libsForQt5.qttools;
+        _nix-ci-qt5-qtwayland = hostPkgs.libsForQt5.qtwayland;
+        _nix-ci-spotify = hostPkgs.spotify;
         _nix-ci-suitesparse = hostPkgs.suitesparse;
         _nix-ci-sunshine = hostPkgs.sunshine;
+        _nix-ci-vivaldi = hostPkgs.vivaldi;
+        _nix-ci-vscode = hostPkgs.vscode;
+        _nix-ci-wayvr = hostPkgs.wayvr;
         _nix-ci-wivrn = hostPkgs.wivrn;
+        _nix-ci-xdg-desktop-portal-kde = hostPkgs.kdePackages.xdg-desktop-portal-kde;
       }));
   };
   nixConfig = {

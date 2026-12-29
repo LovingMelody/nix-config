@@ -4,6 +4,9 @@
     enable = true;
     synchronous = true;
   };
+  # Discovery only sees that a job uses another job's output. These two both build KDE Frameworks 5,
+  # so let breeze go first.
+  dependencies."packages.x86_64-linux._nix-ci-kio-extras-kf5" = ["packages.x86_64-linux._nix-ci-breeze"];
   fail-fast = false;
   timeout = 4 * 60 * 60;
   deploy.promote = {
