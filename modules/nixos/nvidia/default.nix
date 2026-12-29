@@ -11,6 +11,8 @@
   hw = config.TM.hardware;
   # Laptop with an NVIDIA dGPU next to an AMD/Intel GPU (from the facter report)
   hybridLaptop = hw.hasReport && config.TM.isLaptop && hw.gpu.nvidia && (hw.gpu.amd || hw.gpu.intel);
+  # D3D12 shutdown hang (nixpkgs#602703, open-gpu-kernel-modules#1542).
+  needsDmaFix = driver: driver.version == "620.85.02";
   inherit (lib) mkDefault mkEnableOption mkIf mkRenamedOptionModule;
 in {
   imports = [
@@ -47,6 +49,15 @@ in {
     hardware = {
       nvidia = {
         branch = "bleeding_edge";
+        package = let
+          driver = config.boot.kernelPackages.nvidiaPackages.${config.hardware.nvidia.branch};
+        in
+          mkIf (needsDmaFix driver) (driver
+            // {
+              open = driver.open.overrideAttrs (o: {
+                patches = (o.patches or []) ++ [./fix-dma-mapping-hang.patch];
+              });
+            });
         modesetting.enable = mkDefault true;
         nvidiaSettings = mkDefault true;
         powerManagement.enable = mkDefault true;
