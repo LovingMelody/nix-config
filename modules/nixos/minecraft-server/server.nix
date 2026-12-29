@@ -121,6 +121,8 @@ in {
             pvp = false;
             allow-flight = true;
             enable-rcon = false;
+            # nix-minecraft only writes whitelist.json, this enforces it
+            white-list = true;
             world-name = cfg.worldName;
             level-name = cfg.worldName;
             enforce-secure-profile = false;
