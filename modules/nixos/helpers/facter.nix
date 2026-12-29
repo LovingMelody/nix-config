@@ -33,12 +33,15 @@
   # hardware.system.form_factor is wrong on some machines (desktops showing up
   # as laptops), so use the smbios chassis type instead.
   # laptop: portable, laptop, notebook, sub notebook, tablet, convertible, detachable
+  # Override isHandheld for handhelds reporting a laptop chassis.
   # desktop: desktop, low profile, pizza box, mini tower, tower, all in one,
   #          space saving, lunch box, sealed case, mini pc, stick pc
   chassisTypes = map (c: c.chassis_type.value or 0) (toList (report.smbios.chassis or []));
   chassis =
     if any (t: elem t [8 9 10 14 30 31 32]) chassisTypes
     then "laptop"
+    else if elem 11 chassisTypes
+    then "handheld"
     else if any (t: elem t [3 4 5 6 7 13 15 16 24 35 36]) chassisTypes
     then "desktop"
     else null;
@@ -144,8 +147,9 @@ in {
 
     # mkIf per value, optionalAttrs here causes infinite recursion
     TM = {
-      isLaptop = mkIf (info.hasReport && chassis != null) (mkDefault (chassis == "laptop"));
-      isDesktop = mkIf (info.hasReport && chassis != null) (mkDefault (chassis == "desktop"));
+      isHandheld = mkIf (info.hasReport && chassis != null) (mkDefault (chassis == "handheld"));
+      isLaptop = mkIf (info.hasReport && chassis != null) (mkDefault (chassis == "laptop" && !config.TM.isHandheld));
+      isDesktop = mkIf (info.hasReport && chassis != null) (mkDefault (chassis == "desktop" && !config.TM.isHandheld));
       # only with one interface, desktops often have several
       defaultNetworkAdapter = mkIf (info.hasReport && length interfaces == 1) (mkDefault (head interfaces));
       nvidia.enable = mkIf info.hasReport (mkDefault info.gpu.nvidia);
@@ -154,7 +158,7 @@ in {
     };
 
     warnings = lib.optionals info.hasReport (
-      optional (chassis != null && config.TM.isLaptop != (chassis == "laptop")) "TM.isLaptop doesn't match the facter report"
+      optional (chassis != null && config.TM.isPortable != (chassis != "desktop")) "TM.isLaptop / TM.isHandheld doesn't match the facter report"
       ++ optional (config.TM.nvidia.enable != info.gpu.nvidia) "TM.nvidia.enable doesn't match the facter report"
       ++ optional (config.TM.hasWifi7 != info.wifi7) "TM.hasWifi7 doesn't match the facter report"
       ++ optional (config.TM.defaultNetworkAdapter != null && interfaces != [] && !elem config.TM.defaultNetworkAdapter interfaces) "TM.defaultNetworkAdapter isn't in the facter report"

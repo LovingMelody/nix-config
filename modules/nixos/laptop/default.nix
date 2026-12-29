@@ -3,8 +3,7 @@
   lib,
   ...
 }: let
-  # Defined in helper
-  cfg = config.TM.isLaptop;
+  cfg = config.TM.isPortable;
   inherit (lib) mkDefault mkIf;
 in {
   config = mkIf cfg {

@@ -12,9 +12,16 @@
   mkDisableTarget = txt: module: (mkEnableOption txt) // {default = fromOS module true;};
 in {
   options.TM = {
-    isDesktop = mkEnableTarget "desktop defaults. Exactly one of isDesktop & isLaptop must be set, servers included" ["isDesktop"];
+    isDesktop = mkEnableTarget "desktop defaults. Exactly one of isDesktop, isLaptop & isHandheld must be set, servers included" ["isDesktop"];
     isGui = mkEnableTarget "defaults for a graphical environment" ["isGui"];
+    isHandheld = mkEnableTarget "gaming handheld defaults (TLP, WiFi powersave & gamemode)" ["isHandheld"];
     isLaptop = mkEnableTarget "laptop defaults (TLP, WiFi powersave, gamemode & PRIME offload)" ["isLaptop"];
+    isPortable = mkOption {
+      description = "If the host is a laptop or a handheld, set from isLaptop & isHandheld";
+      type = types.bool;
+      readOnly = true;
+      default = config.TM.isLaptop || config.TM.isHandheld;
+    };
     isServer = mkEnableTarget "server defaults (never suspends, no emergency mode or direnv)" ["isServer"];
     isWSL = mkEnableTarget "defaults for WSL, nothing reads this yet" ["isWSL"];
     hasHDRDisplay = mkEnableTarget "HDR, for hosts with a HDR capable display" ["hasHDRDisplay"];
@@ -85,12 +92,8 @@ in {
     };
     assertions = [
       {
-        assertion = !config.TM.isLaptop || !config.TM.isDesktop;
-        message = "System cannot be both a laptop & a desktop";
-      }
-      {
-        assertion = config.TM.isLaptop != config.TM.isDesktop;
-        message = "Exactly one of `config.TM.isLaptop` / `config.TM.isDesktop` must be set";
+        assertion = lib.count lib.id [config.TM.isDesktop config.TM.isLaptop config.TM.isHandheld] == 1;
+        message = "Exactly one of `config.TM.isDesktop` / `config.TM.isLaptop` / `config.TM.isHandheld` must be set";
       }
     ];
   };

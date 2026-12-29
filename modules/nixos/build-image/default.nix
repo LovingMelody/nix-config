@@ -10,6 +10,7 @@ in {
       TM = {
         isLaptop = mkForce true;
         isDesktop = mkForce false;
+        isHandheld = mkForce false;
         isServer = mkForce false;
         isGui = mkForce false;
         autoUpgrade.enable = mkForce false;

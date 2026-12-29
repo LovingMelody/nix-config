@@ -86,7 +86,7 @@ in {
           alpha = mkForce 0.6;
           cpu_temp = true;
           gpu_temp = true;
-          battery = osConfig.TM.isLaptop or true;
+          battery = osConfig.TM.isPortable or true;
           background_alpha = mkForce 0.3;
           horizontal = true;
           hud_compact = true;

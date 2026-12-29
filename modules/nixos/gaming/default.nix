@@ -17,7 +17,7 @@
     ;
   pins = lib.TM.package-helper.pinsFor pkgs;
 
-  # Laptop: bump the platform profile while a game runs (Performance on AC,
+  # Laptop & handheld: bump the platform profile while a game runs (Performance on AC,
   # Balanced on battery) and restore whatever was active afterwards.
   # gamemode 1.8 can't drive platform_profile itself, and the custom scripts
   # run as the user, so this goes through asusd / power-profiles-daemon.
@@ -186,7 +186,7 @@ in {
     programs = {
       moonlight-qt.enable = true;
       gamemode = {
-        enable = mkDefault config.TM.isLaptop;
+        enable = mkDefault config.TM.isPortable;
         settings = {
           general = {
             softrealtime = mkDefault "auto";
@@ -204,7 +204,7 @@ in {
             pin_cores = mkDefault "no";
             park_cores = mkDefault "no";
           };
-          custom = mkIf config.TM.isLaptop {
+          custom = mkIf config.TM.isPortable {
             start = "${gamemodeLaptopScripts.start}/bin/gamemode-laptop-start";
             end = "${gamemodeLaptopScripts.end}/bin/gamemode-laptop-end";
             script_timeout = 10;

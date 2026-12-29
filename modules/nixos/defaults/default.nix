@@ -224,7 +224,7 @@ fhsenv}/usr/lib64 $out/lib")
                     "2620:fe::9"
                     "2620:fe::fe"
                   ];
-                  wifi.powersave = mkDefault config.TM.isLaptop;
+                  wifi.powersave = mkDefault config.TM.isPortable;
                   settings = {
                     connection-wifi = {
                       match-device = "type:wifi";

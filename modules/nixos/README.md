@@ -19,7 +19,7 @@ Options are relative to `TM`, so `programs.x` is `TM.programs.x`
 | ./hyprland         | `desktop.hyprland`                   | Hyprland desktop                                                  |
 | ./impermanence     | `impermanence`                       | Keeps only the listed files & directories                         |
 | ./jellyfin         | `services.jellyfin`                  | Jellyfin media server                                             |
-| ./laptop           | -                                    | Power management (TLP), applied when `isLaptop` is set            |
+| ./laptop           | -                                    | Power management (TLP) on laptops & handhelds                     |
 | ./linode-server    | `server.hosts.linode`                | Settings for hosts at Linode                                      |
 | ./liquidctl        | `services.liquidctl`                 | Sets up liquid coolers at boot                                    |
 | ./minecraft-server | `server.services.minecraft`          | Fabric server w/ mods & restic backups                            |
