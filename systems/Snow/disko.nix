@@ -68,17 +68,19 @@ in {
     zroot = {
       type = "zpool";
       mode = {
-        type = "topology";
-        vdev = [
-          {
-            mode = "mirror";
-            members = ["x" "y"];
-          }
-          {
-            mode = "mirror";
-            members = ["f" "g"];
-          }
-        ];
+        topology = {
+          type = "topology";
+          vdev = [
+            {
+              mode = "mirror";
+              members = ["x" "y"];
+            }
+            {
+              mode = "mirror";
+              members = ["f" "g"];
+            }
+          ];
+        };
       };
       rootFsOptions = {
         compression = "zstd-5";
