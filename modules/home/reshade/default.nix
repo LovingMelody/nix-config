@@ -21,14 +21,11 @@ in {
       };
     };
     shaders = mkOption {
-      default = with pkgs.shaders; [
-        {
-          name = "quint";
-          source = quint;
-        }
+      # gposingway ships qUINT too. pkgs.quint is something else (a specification language)
+      default = [
         {
           name = "gposingway";
-          source = gposingway;
+          source = pkgs.gposingway;
         }
       ];
       description = "List of shader files";
