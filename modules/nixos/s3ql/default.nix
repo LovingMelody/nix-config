@@ -16,6 +16,7 @@
   inherit (config.sops) placeholder secrets templates;
   # Unencrypted cache may contain pending uploads.
   cacheDir = "/var/lib/s3ql";
+  mountPoint = lib.escapeShellArg cfg.mountPoint;
 in {
   options.TM.services.s3ql = {
     enable = mkEnableOption "the shared S3QL filesystem, only mounted by `systemctl start s3ql`. Needs secrets/s3ql.yaml";
@@ -63,10 +64,10 @@ in {
 
       preStart = ''
         # A crashed mount.s3ql leaves a dead mountpoint behind
-        if ! stat ${cfg.mountPoint} >/dev/null 2>&1; then
-          umount -l ${cfg.mountPoint} 2>/dev/null || true
+        if ! stat ${mountPoint} >/dev/null 2>&1; then
+          umount -l ${mountPoint} 2>/dev/null || true
         fi
-        mkdir -p ${cfg.mountPoint}
+        mkdir -p ${mountPoint}
 
         # Never force recovery while another host may be mounted.
         status=0
@@ -81,7 +82,7 @@ in {
         exec mount.s3ql --systemd --log none --allow-other \
           --authfile ${templates."s3ql-authinfo".path} \
           --cachesize ${toString (cfg.cacheSize * 1024 * 1024)} \
-          "$(cat ${secrets."S3QL/storageUrl".path})" ${cfg.mountPoint}
+          "$(cat ${secrets."S3QL/storageUrl".path})" ${mountPoint}
       '';
 
       # A private mount namespace would hide the filesystem from users.
