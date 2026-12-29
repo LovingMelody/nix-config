@@ -9,7 +9,7 @@ echo "Updating Wivrn APK"
 bash ./modules/nixos/vr/wivrn-unstable-apk.sh
 
 echo "Updating CachyOS kernel patches"
-bash ./modules/nixos/gaming/cachy-kernel.sh || echo "Keeping the current CachyOS kernel patches"
+./modules/nixos/gaming/cachy-kernel.sh || echo "Keeping the current CachyOS kernel patches"
 
 echo "Updating npins"
 nix run nixpkgs#npins update
