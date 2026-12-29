@@ -62,8 +62,6 @@ in {
               activated = "";
               deactivated = "";
             };
-            # TODO: Set this lol
-            on-click = "";
           };
           tray = {
             icon-size = 15;

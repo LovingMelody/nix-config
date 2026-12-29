@@ -145,7 +145,7 @@ in {
         ".xlcore/ffxiv/game/dxgi.dll".source = "${cfg.reshade.package}/lib/reshade/ReShade64.dll";
 
         ".xlcore/ffxiv/game/d3dcompiler_47.dll".source = "${cfg.reshade.package}/lib/d3dcompiler_47.dll";
-        # FIXME: This doesn't work, ReShade.ini needs to be writable
+        # FIXME: copyIni.sh misses settings-only changes to ReShade.ini.
         # FIXME: Move this to its own block thats configurable, its messy
         ".xlcore/ReShade.ini".source = let
           reshadeINI = generators.toINI {listsAsDuplicateKeys = true;} cfg.reshade.reshadeConfig;
