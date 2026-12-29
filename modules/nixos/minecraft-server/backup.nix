@@ -7,14 +7,37 @@
   cfg = config.TM.server.services.minecraft;
   inherit
     (lib)
+    escapeShellArgs
     mkEnableOption
     mkIf
+    mkOption
+    types
     ;
   inherit (lib.TM) get-secret-file;
 in {
   options.TM.server.services.minecraft.backup = {
     enable = mkEnableOption "Enable backups";
     everything = mkEnableOption "Backup Everything" // {default = true;};
+    pruneOpts = mkOption {
+      # Restrict retention flags to preserve the host and tag filters.
+      type = types.listOf (types.strMatching "--keep-(last|hourly|daily|weekly|monthly|yearly)=[1-9][0-9]*");
+      default = [];
+      example = [
+        "--keep-last=12"
+        "--keep-daily=7"
+        "--keep-weekly=4"
+        "--keep-monthly=6"
+      ];
+      description = ''
+        Retention policy: `restic forget` keep flags, applied after every
+        successful backup of a running server and followed by `restic prune`.
+        Only this host's snapshots carrying this job's tag are considered, so
+        snapshots made before the tag existed are never removed.
+
+        Empty (the default) never removes a snapshot. This deletes backups, so
+        try a policy first with `restic forget --dry-run`.
+      '';
+    };
   };
 
   config = let
@@ -31,6 +54,22 @@ in {
     serverService = "minecraft-server-melody.service";
     serverSocket = "minecraft-server-melody.socket";
     stdinFifo = config.services.minecraft-servers.managementSystem.systemd-socket.stdinSocket.path "melody";
+    backupTag = "minecraft-melody";
+    pruneFunction =
+      if cfg.backup.pruneOpts == []
+      then ''
+
+        function prune {
+          echo "backup.pruneOpts is empty, keeping every snapshot"
+        }
+      ''
+      else ''
+
+        function prune {
+          restic_repo forget --host "$host" --tag ${backupTag} ${escapeShellArgs cfg.backup.pruneOpts} || return 1
+          restic_repo prune
+        }
+      '';
   in
     mkIf (cfg.enable && cfg.backup.enable) {
       sops.secrets = {
@@ -105,15 +144,22 @@ in {
                 echo "$1" >> '${stdinFifo}'
               }
 
-              function backup {
+              function restic_repo {
                 B2_ACCOUNT_ID=$(cat ${config.sops.secrets."Minecraft/backup/b2/keyID".path}) \
                 B2_ACCOUNT_KEY=$(cat ${config.sops.secrets."Minecraft/backup/b2/applicationKey".path}) \
                 restic \
                   --password-file ${config.sops.secrets."Minecraft/backup/restic/password".path} \
                   --repository-file ${config.sops.secrets."Minecraft/backup/restic/repository".path} \
-                  backup "$1"
+                  "$@"
+              }
+
+              host=$(< /proc/sys/kernel/hostname)
+
+              function backup {
+                restic_repo backup --tag ${backupTag} "$1"
               }
             ''
+            + pruneFunction
             + (
               if cfg.backup.everything
               then ''
@@ -182,7 +228,11 @@ in {
 
               do_backup
 
+              rcon 'save-on'
+              trap - EXIT
               rcon 'say §a§lSUCCESS: §r§aWorld backup complete!'
+
+              prune
             '';
         };
       };
