@@ -271,8 +271,8 @@ in {
             margin: 5px 5px;
             padding: 1px 3px;
         }
-        # Catppuccinix these too
         /*-----Indicators----*/
+        /* TODO: Catppuccinix this too */
         #idle_inhibitor.activated {
             color: #2dcc36;
         }
