@@ -147,7 +147,13 @@ in {
     };
 
     treesitter = {
-      context.enable = true;
+      context = {
+        enable = true;
+        setupOpts = {
+          max_lines = 3; # Unlimited by default for some awful reason
+          multiline_threshold = 1; # Only show the first line of each scope
+        };
+      };
       indent.enable = false;
       grammars = pkgs.vimPlugins.nvim-treesitter.allGrammars;
     };
