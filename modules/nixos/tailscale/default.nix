@@ -42,7 +42,7 @@ in {
         topology.networks.tailScale = {
           name = "TailScale";
           cidrv4 = "100.64.0.0/10";
-          cidrv6 = "fd7a:115c:a1e0::/96";
+          cidrv6 = "fd7a:115c:a1e0::/48";
         };
         topology.self.interfaces.${config.services.tailscale.interfaceName} = {
           network = "tailScale";
