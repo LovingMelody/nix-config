@@ -30,11 +30,7 @@
               content = {
                 type = "btrfs";
                 extraArgs = ["-f"];
-                mountpoint = "/";
-                mountOptions = [
-                  "compress=zstd"
-                  "compress-force"
-                ];
+                # A second / mount installs to the Btrfs top level.
 
                 subvolumes = {
                   "@root" = {
