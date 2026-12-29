@@ -56,6 +56,7 @@ in {
       services.pcscd.enable = true;
       networking.firewall.enable = true;
       boot = {
+        consoleLogLevel = mkDefault 0; # Prevent info leaks during boot w/ kernel.printk
         kernel.sysctl = {
           "dev.tty.ldisc_autoload" = 0; # Restricts loading TTY line disciplines to CAP_SYS_MODULE
           "fs.protected_fifos" = 2; # Prevent creating files in potential attacker controlled environment
@@ -125,7 +126,6 @@ in {
             "debugfs=off" # Exposes lot of sensitive info about kernel when on
             "oops=panic" # Prevents exploits that cause oops
             "quiet" # Prevent info leaks during boot w/ kernel.printk
-            "loglevel=0" # Prevent info leaks during boot w/ kernel.printk
             "iommu=force"
             "iommu.passthrough=0"
           ];
