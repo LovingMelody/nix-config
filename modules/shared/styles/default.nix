@@ -177,7 +177,7 @@ in {
         };
         applications = mkOption {
           type = lib.types.int;
-          default = fromOS ["styles" "fonts" "sizes" "desktop"] 16;
+          default = fromOS ["styles" "fonts" "sizes" "applications"] 16;
         };
         popups = mkOption {
           type = lib.types.int;
