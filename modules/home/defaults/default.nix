@@ -11,7 +11,7 @@ in {
   config = {
     programs = {
       # Don't allow on servers
-      direnv.enable = !config.TM.isServer;
+      direnv.enable = mkDefault (!config.TM.isServer);
       yazi = {
         enable = true;
         plugins.lazygit = pkgs.yaziPlugins.lazygit;
