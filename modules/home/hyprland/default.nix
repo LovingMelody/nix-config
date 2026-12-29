@@ -48,9 +48,7 @@ in {
       type = types.package;
       default =
         osConfig.programs.hyprland.portalPackage
-        or (pkgs.xdg-desktop-portal-hyprland.override {
-          hyprland = cfg.package;
-        });
+        or pkgs.xdg-desktop-portal-hyprland;
     };
   };
 

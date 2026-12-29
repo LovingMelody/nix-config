@@ -16,11 +16,7 @@ in {
   options.TM.desktop.hyprland = {
     enable = mkEnableOption "hyprland";
     package = mkOption {default = pkgs.hyprland;};
-    portalPackage = mkOption {
-      default = pkgs.xdg-desktop-portal-hyprland.override {
-        hyprland = config.TM.desktop.hyprland.package;
-      };
-    };
+    portalPackage = mkOption {default = pkgs.xdg-desktop-portal-hyprland;};
     extraAutoStart = mkOption {
       # List of strings
       type = types.listOf types.str;
