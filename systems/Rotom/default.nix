@@ -95,9 +95,6 @@
     };
     flaresolverr.enable = false;
   };
-  # systemd.services.photoprism = mkIf config.services.photoprism.enable {
-  #   serviceConfig.EnvironmentFile = "/.secrets-extra/photoprism-db";
-  # };
   programs.mosh.enable = true;
 
   networking = {
