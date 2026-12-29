@@ -16,6 +16,7 @@ in
 
     src = nunif;
 
+    # Rebase the writable-state patches before enabling them.
     patches = [
       # ./change_wx_lock_file_location.patch
       # ./change_config_dir.patch
