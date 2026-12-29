@@ -116,6 +116,7 @@ in {
           path = [
             pkgs.bash
             pkgs.gnugrep
+            pkgs.jaq
             pkgs.restic
             pkgs.systemd
             pkgs.uutils-coreutils-noprefix
@@ -184,10 +185,16 @@ in {
 
               host=$(< /proc/sys/kernel/hostname)
 
-              backup_flags=()
-
               function backup {
-                restic_repo backup --tag ${unverifiedTag} "''${backup_flags[@]}" "$1"
+                local snapshots parent flags=()
+                if [ "$state" != active ]; then
+                  snapshots=$(restic_repo snapshots --json --host "$host" --path "$1" --tag ${backupTag} --latest 1)
+                  parent=$(jaq -r '.[0].id // empty' <<<"$snapshots")
+                  if [ -n "$parent" ]; then
+                    flags=(--parent "$parent" --skip-if-unchanged)
+                  fi
+                fi
+                restic_repo backup --tag ${unverifiedTag} "''${flags[@]}" "$1"
               }
 
               function mark_leftovers_suspect {
@@ -249,7 +256,6 @@ in {
               read_state
 
               if [ "$state" != active ]; then
-                backup_flags=(--skip-if-unchanged)
                 do_backup
 
                 if [ "$(lifecycle)" != "$before" ]; then
