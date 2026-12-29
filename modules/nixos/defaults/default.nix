@@ -238,6 +238,9 @@ fhsenv}/usr/lib64 $out/lib")
 
             systemd = {
               enableEmergencyMode = !config.TM.isServer;
+              # Servers should never suspend
+              # mkIf on targets so non-servers don't get an empty suspend.target override
+              targets = mkIf config.TM.isServer {suspend.enable = lib.mkForce false;};
               services.NetworkManager-wait-online.serviceConfig.ExecStart = mkDefault [
                 ""
                 "${lib.getExe' pkgs.networkmanager "nm-online"} -q"

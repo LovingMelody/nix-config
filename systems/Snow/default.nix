@@ -221,6 +221,8 @@ in {
     waydroid.enable = true;
   };
   systemd = {
+    # Resume from suspend isn't reliable on this machine
+    targets.suspend.enable = mkForce false;
     packages = [pkgs.waydroid-helper];
     services = mkMerge [
       {

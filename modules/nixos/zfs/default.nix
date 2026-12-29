@@ -39,10 +39,12 @@ in {
       Open issues to be addressed first:
       [make Linux hibernation (suspend-to-disk) more robust](https://github.com/openzfs/zfs/issues/12842)
       [ability to supend (and resume) all zpool IO (zpool suspend|resume)](https://github.com/openzfs/zfs/issues/12843)
+
+      hybrid-sleep writes a hibernation image too.
+      Suspend to RAM is fine with ZFS, hosts turn it off themselves (Snow & servers).
       */
       hibernate.enable = mkForce false;
       hybrid-sleep.enable = mkForce false;
-      suspend.enable = mkForce false;
     };
     /*
     ZFS is for some reason pushing me to use the RT kernel, which I do not want
