@@ -8,7 +8,7 @@
 in {
   options.TM.current-system-packages = {
     enable =
-      mkEnableOption "Store all packages and versions"
+      mkEnableOption "a list of installed packages & versions in /etc/current-system-packages"
       // {
         default = false;
       };

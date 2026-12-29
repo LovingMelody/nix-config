@@ -17,7 +17,7 @@
     ;
 in {
   options.TM.services.liquidctl = {
-    enable = mkEnableOption "Enable liquidctl service";
+    enable = mkEnableOption "setting up liquid coolers with liquidctl at boot";
     config = mkOption {
       # { device-name = { commands = [ "command" ]; };
       type = types.attrsOf (types.attrsOf (types.listOf types.str));

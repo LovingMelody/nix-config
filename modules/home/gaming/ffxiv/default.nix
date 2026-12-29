@@ -69,7 +69,7 @@
 in {
   options.TM.gaming.games.ffxiv = {
     enable =
-      mkEnableOption "Enable Final Fantasy XIV"
+      mkEnableOption "Final Fantasy XIV"
       // {
         default = gamingCfg.enable or false;
       };
@@ -80,7 +80,7 @@ in {
     };
     reshade = {
       enable =
-        mkEnableOption "Enable reshade"
+        mkEnableOption "ReShade for FFXIV"
         // {
           default = false;
         };

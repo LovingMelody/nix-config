@@ -16,7 +16,7 @@ in {
   # Host Jellyfin server, maybe setup mirrors? IDK
   # TODO: Setup caddy to reverse proxy to jellyfin, Tailscale to connect to it
   options.TM.services.jellyfin = {
-    enable = mkEnableOption "Jellyfin media server";
+    enable = mkEnableOption "the Jellyfin media server";
     port = mkOption {
       type = types.int;
       default = 8096;

@@ -8,7 +8,7 @@
   cfg = config.TM.programs.appimage;
 in {
   options.TM.programs.appimage = {
-    enable = mkEnableOption "Enable Appimage & binfmt" // {default = ! config.TM.isServer;};
+    enable = mkEnableOption "running appimages directly (binfmt)" // {default = ! config.TM.isServer;};
     extraPkgs = mkOption {
       description = "Extra packages for appimage-run";
       default = _pkgs: [];

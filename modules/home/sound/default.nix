@@ -9,7 +9,7 @@
   inherit (config.TM.libExtra) mkEnableTarget;
 in {
   options.TM.sound = {
-    enable = mkEnableTarget "Enable Sound options for home" [
+    enable = mkEnableTarget "EasyEffects & its presets" [
       "sound"
       "enable"
     ];

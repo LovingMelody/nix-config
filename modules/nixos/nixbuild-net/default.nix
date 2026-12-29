@@ -8,7 +8,7 @@
 in {
   options.TM.nixbuild-net = {
     enable =
-      mkEnableOption "Enable nixbuild"
+      mkEnableOption "remote builds & substitutes from nixbuild.net"
       // {
         default = false;
       };

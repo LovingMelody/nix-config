@@ -15,7 +15,7 @@
     ;
 in {
   options.TM.autoUpgrade = {
-    enable = mkEnableOption "Enable autoupgrades" // {default = true;};
+    enable = mkEnableOption "automatic upgrades from the default branch of this repo" // {default = true;};
     operation = mkOption {
       type = types.enum [
         "switch"
@@ -29,13 +29,13 @@ in {
       default = "daily";
       description = "When to upgrade, format is {manpage}`systemd.time(7)`";
     };
-    allowReboot = mkEnableOption "Allow rebooting for kernel, module or initrd updates";
+    allowReboot = mkEnableOption "rebooting for kernel, module or initrd updates";
     randomizedDelaySec = mkOption {
       type = types.str;
       default = "1h";
       description = "Randomized delay for upgrades format must be {manpage}`systemd.time(7)`";
     };
-    persistent = mkEnableOption "Enable persistent upgrades" // {default = true;};
+    persistent = mkEnableOption "catching up on an upgrade missed while powered off" // {default = true;};
     flags = mkOption {
       type = types.listOf types.str;
       default =

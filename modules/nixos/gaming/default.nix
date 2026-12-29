@@ -148,9 +148,9 @@
   };
 in {
   options.TM.gaming = {
-    enable = mkEnableOption "Enable gaming specific configs";
-    remotePlay = mkEnableOption "Enable settings for remote play" // {default = true;};
-    cachyPatches = mkEnableOption "Enable CachyOS Patches";
+    enable = mkEnableOption "gaming specific configs";
+    remotePlay = mkEnableOption "remote play (Sunshine & Steam)" // {default = true;};
+    cachyPatches = mkEnableOption "the CachyOS kernel patches";
     kernel = mkOption {
       type = types.raw;
       default = pkgs.linuxPackages_latest;
@@ -158,7 +158,7 @@ in {
     };
     rsiLauncher = {
       enable =
-        mkEnableOption "Enable RSI Launcher"
+        mkEnableOption "the RSI Launcher (Star Citizen)"
         // {
           default = true;
         };

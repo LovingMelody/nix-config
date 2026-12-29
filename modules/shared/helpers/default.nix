@@ -12,13 +12,13 @@
   mkDisableTarget = txt: module: (mkEnableOption txt) // {default = fromOS module true;};
 in {
   options.TM = {
-    isDesktop = mkEnableTarget "Environment is on a desktop" ["isDesktop"];
-    isGui = mkEnableTarget "Environment is gui" ["isGui"];
-    isLaptop = mkEnableTarget "Environment is on a laptop" ["isLaptop"];
-    isServer = mkEnableTarget "Environment is on a server" ["isServer"];
-    isWSL = mkEnableTarget "Environment is running through WSL" ["isWSL"];
-    hasHDRDisplay = mkEnableTarget "System has a HDR capable Display" ["hasHDRDisplay"];
-    hasWifi7 = mkEnableTarget "System supports WIFI 7" ["hasWifi7"];
+    isDesktop = mkEnableTarget "desktop defaults. Exactly one of isDesktop & isLaptop must be set, servers included" ["isDesktop"];
+    isGui = mkEnableTarget "defaults for a graphical environment" ["isGui"];
+    isLaptop = mkEnableTarget "laptop defaults (TLP, WiFi powersave, gamemode & PRIME offload)" ["isLaptop"];
+    isServer = mkEnableTarget "server defaults (never suspends, no emergency mode or direnv)" ["isServer"];
+    isWSL = mkEnableTarget "defaults for WSL, nothing reads this yet" ["isWSL"];
+    hasHDRDisplay = mkEnableTarget "HDR, for hosts with a HDR capable display" ["hasHDRDisplay"];
+    hasWifi7 = mkEnableTarget "connecting to the WiFi 7 (MLO) network, for hosts that support it" ["hasWifi7"];
 
     imageFormat = mkOption {
       # null = normal system build; image builds set e.g. "iso", "sd-aarch64".
@@ -26,7 +26,7 @@ in {
       default = fromOS ["imageFormat"] null;
       description = "Image format being built, if any. Replaces the old `format` module arg.";
     };
-    knowsHiddenMove = mkEnableTarget "Host uses shared secrets" ["knowsHiddenMove"];
+    knowsHiddenMove = mkEnableTarget "the shared secrets (binary cache, WiFi, font & Tailscale key). The host's key has to be in .sops.yaml" ["knowsHiddenMove"];
     libExtra = mkOption {
       description = "Libs from TM that are required to be loaded in with the config";
       type = types.attrs;
@@ -70,7 +70,7 @@ in {
           ]
           null;
       };
-      shiny = mkEnableTarget "Is a shiny pokemon?" [
+      shiny = mkEnableTarget "the shiny version of the pokemon" [
         "pokemon"
         "shiny"
       ];

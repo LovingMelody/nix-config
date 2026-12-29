@@ -8,7 +8,7 @@
   inherit (lib) mkEnableOption mkIf;
 in {
   options.TM.home-profiles.server = {
-    enable = mkEnableOption "Enable server defaults";
+    enable = mkEnableOption "the home-manager preset for servers";
   };
 
   config = mkIf cfg.enable {

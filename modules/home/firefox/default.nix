@@ -57,9 +57,9 @@
   };
 in {
   options.TM.programs.firefox = {
-    enable = mkEnableOption "A web browser built from Firefox source tree";
+    enable = mkEnableOption "Firefox";
     defaultApps =
-      mkEnableOption "Set firefox to be the default browser"
+      mkEnableOption "Firefox as the default browser"
       // {
         default = true;
       };

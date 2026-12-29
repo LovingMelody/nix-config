@@ -24,12 +24,12 @@ in {
   imports = [./ffxiv];
   options.TM.gaming = {
     enable =
-      mkEnableOption "Gaming modules"
+      mkEnableOption "the gaming config for this user"
       // {
         default = (osConfig.TM.gaming.enable or false) && config.home.username != "root";
       };
     dxvk-nvapi = {
-      enable = mkEnableOption "Enable dxvk-nvapi only meant to be used on nixos" // {default = false;};
+      enable = mkEnableOption "dxvk-nvapi in ~/.config/dxvk-nvapi, needs the NVIDIA driver from NixOS" // {default = false;};
       package32 = mkOption {
         type = lib.types.package;
         default = pkgs.dxvk-nvapi-w32;
@@ -40,10 +40,10 @@ in {
         default = pkgs.dxvk-nvapi-w64;
         description = "64 bit dxvk-nvapi, linked to ~/.config/dxvk-nvapi/x64";
       };
-      smartLink = mkEnableOption "Smartly link nvapi to wine & ${config.home.homeDirectory}/Games" // {default = cfg.dxvk-nvapi.enable;};
+      smartLink = mkEnableOption "replacing nvngx dlls in ~/Games & Steam prefixes with links to the driver's" // {default = cfg.dxvk-nvapi.enable;};
     };
     prepareWinePrefix = {
-      enable = mkEnableOption "Prepare Wine prefix for gaming" // {default = true;};
+      enable = mkEnableOption "user services that prepare wine prefixes for gaming, nothing starts them automatically" // {default = true;};
       package = mkOption {
         type = lib.types.package;
         default = pkgs.wineprefix-preparer; #-git;

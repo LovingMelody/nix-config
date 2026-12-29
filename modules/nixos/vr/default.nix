@@ -8,10 +8,10 @@
   cfg = config.TM.vr;
 in {
   options.TM.vr = {
-    enable = mkEnableOption "Enable VR";
-    patchKernel = mkEnableOption "Patch kernel remove CAP_SYS_NICE";
-    useWivrn = mkEnableOption "Wivrn instead of ALVR" // {default = false;};
-    autoStart = mkEnableOption "Autostart services";
+    enable = mkEnableOption "VR, streams with ALVR unless useWivrn is set";
+    patchKernel = mkEnableOption "the amdgpu kernel patch that lets VR compositors use high priority contexts without CAP_SYS_NICE";
+    useWivrn = mkEnableOption "WiVRn instead of ALVR" // {default = false;};
+    autoStart = mkEnableOption "starting WiVRn on login";
     apk = mkOption {
       default = let
         info = builtins.fromJSON (builtins.readFile ./wivrn-apk.json);

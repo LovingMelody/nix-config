@@ -14,8 +14,8 @@
     ;
 in {
   options.TM.zfs = {
-    enable = mkEnableOption "Enable ZFS specifics";
-    useUnstable = mkEnableOption "Enable ZFS unstable";
+    enable = mkEnableOption "ZFS settings (scrub, trim, no hibernation & the newest compatible kernel)";
+    useUnstable = mkEnableOption "zfs_unstable, unless the stable release is newer";
   };
   config = mkIf cfg.enable {
     boot.zfs = {

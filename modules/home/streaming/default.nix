@@ -10,7 +10,7 @@
 in {
   options.TM.streaming = {
     enable =
-      mkEnableOption "Enable Streaming Configurations"
+      mkEnableOption "OBS & plugins for streaming"
       // {
         default = osConfig.TM.streaming.enable or false;
       };

@@ -9,7 +9,7 @@
   inherit (lib) mkEnableOption mkIf mkOption;
 in {
   options.TM.reshade = {
-    enable = mkEnableOption "Reshade handler";
+    enable = mkEnableOption "linking ReShade & shaders into ~/.ReShade";
     packages = {
       standard = mkOption {
         default = pkgs.reshade;

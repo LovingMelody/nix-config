@@ -14,7 +14,7 @@
   accent = colors.${toLower config.TM.styles.accent};
 in {
   options.TM.desktop.gnome = {
-    enable = mkEnableTarget "Gnome desktop environment" [
+    enable = mkEnableTarget "the Gnome desktop config" [
       "desktop"
       "gnome"
       "enable"

@@ -7,7 +7,7 @@
   inherit (lib) mkEnableOption mkIf;
   cfg = config.TM.programs.thunderbird;
 in {
-  options.TM.programs.thunderbird.enable = mkEnableOption "Enable Thunderbird";
+  options.TM.programs.thunderbird.enable = mkEnableOption "Thunderbird";
 
   config = mkIf cfg.enable {
     programs.thunderbird = {

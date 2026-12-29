@@ -8,9 +8,9 @@
   inherit (lib) mkEnableOption mkIf;
 in {
   options.TM.programs.geeqie = {
-    enable = mkEnableOption "Lightweight GTK based image viewer";
+    enable = mkEnableOption "geeqie, a lightweight GTK image viewer";
     defaultApps =
-      mkEnableOption "Set geeqie to be the default image viewer"
+      mkEnableOption "geeqie as the default image viewer"
       // {
         default = true;
       };

@@ -28,10 +28,10 @@
     (builtins.readFile ./version);
 in {
   options.TM.server.services.minecraft = {
-    enable = mkEnableOption "Minecraft server";
-    autoStart = mkEnableOption "Auto start Minecraft server";
-    eula = mkEnableOption "Accept EULA";
-    openFirewall = mkEnableOption "Open firewall for Minecraft server";
+    enable = mkEnableOption "the Minecraft server";
+    autoStart = mkEnableOption "starting the Minecraft server at boot";
+    eula = mkEnableOption "accepting the Minecraft EULA";
+    openFirewall = mkEnableOption "opening the firewall for the Minecraft server";
     dataDir = mkOption {
       type = types.str;
       default = "/var/lib/TM/minecraft";

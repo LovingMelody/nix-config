@@ -17,7 +17,7 @@
 in {
   options.TM.simd = {
     enable =
-      mkEnableOption "Optimized builds with simd instructions"
+      mkEnableOption "builds for the CPU architecture in arch"
       // {
         default =
           fromOS [
@@ -27,7 +27,7 @@ in {
           true;
       };
     partial =
-      mkEnableOption "Dont set gcc options reducing builds. Features will still be added"
+      mkEnableOption "only advertising the gccarch features & not building with -march, so the binary cache still works"
       // {
         default = fromOS ["simd" "partial"] true;
       };

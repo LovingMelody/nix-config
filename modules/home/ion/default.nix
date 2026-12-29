@@ -7,7 +7,7 @@
   inherit (lib) mkIf mkEnableOption;
 in {
   options.TM.programs.ion.enable =
-    mkEnableOption "ION shell"
+    mkEnableOption "the ION shell"
     // {
       default = true;
     };

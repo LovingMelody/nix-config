@@ -28,7 +28,7 @@
     else null;
 in {
   options.TM.programs.fastfetch.enable =
-    mkEnableOption "Enable Fastfetch"
+    mkEnableOption "fastfetch"
     // {
       default = true;
     };

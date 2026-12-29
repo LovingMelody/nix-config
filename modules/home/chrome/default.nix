@@ -6,7 +6,7 @@
   cfg = config.TM.programs.chromium;
   inherit (lib) mkEnableOption mkIf optional;
 in {
-  options.TM.programs.chromium.enable = mkEnableOption "Chromium browser";
+  options.TM.programs.chromium.enable = mkEnableOption "the Chromium browser";
 
   config = mkIf cfg.enable {
     programs.chromium = {

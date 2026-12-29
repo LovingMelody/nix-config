@@ -14,7 +14,7 @@ in {
         default = true;
       };
     defaultEditor =
-      mkEnableOption "Set default editor"
+      mkEnableOption "neovim as the default editor"
       // {
         default = true;
       };

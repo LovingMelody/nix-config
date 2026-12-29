@@ -8,7 +8,7 @@
   inherit (lib) mkEnableOption mkIf;
 in {
   options.TM.home-profiles.desktop = {
-    enable = mkEnableOption "Enable desktop defaults";
+    enable = mkEnableOption "the home-manager preset for desktops";
   };
   config = mkIf cfg.enable {
     TM = {

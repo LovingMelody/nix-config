@@ -8,7 +8,7 @@
   inherit (lib) mkDefault mkEnableOption mkIf;
 in {
   options.TM.virt = {
-    enable = mkEnableOption "Enable Virtualisation";
+    enable = mkEnableOption "virtualisation with libvirt & podman";
   };
 
   config = mkIf cfg.enable {

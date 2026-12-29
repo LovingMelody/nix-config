@@ -10,7 +10,7 @@
   pins = lib.TM.package-helper.pinsFor pkgs;
 in {
   options.TM.shells.fish.enable =
-    mkEnableOption "Smart and user-friendly command line shell"
+    mkEnableOption "fish"
     // {
       default = !pkgs.stdenv.hostPlatform.isDarwin;
     };

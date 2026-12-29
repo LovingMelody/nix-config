@@ -18,21 +18,21 @@
     ;
 in {
   options.TM.networking.tailscale = {
-    enable = mkEnableOption "Enable TailScale" // {default = true;};
+    enable = mkEnableOption "Tailscale" // {default = true;};
     manageSSH =
-      mkEnableOption "Set tailscale to manage connections"
+      mkEnableOption "Tailscale SSH, turning this off also disables it on the node"
       // {
         default = true;
       };
     userManaged = {
-      enable = mkEnableOption "Enable" // {default = config.TM.isGui;};
+      enable = mkEnableOption "letting a user manage tailscale without root" // {default = config.TM.isGui;};
       user = mkOption {
         type = types.str;
         default = "melody";
         description = "User allowed to run tailscale without root (--operator)";
       };
     };
-    autoConnect = mkEnableOption "Autoconnect to tailscale" // {default = config.TM.knowsHiddenMove;};
+    autoConnect = mkEnableOption "connecting to tailscale with an auth key from sops" // {default = config.TM.knowsHiddenMove;};
   };
 
   config = let

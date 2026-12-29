@@ -8,7 +8,7 @@
   inherit (lib) mkEnableOption mkIf;
 in {
   options.TM.programs.bat.enable =
-    mkEnableOption "A cat(1) clone with wings."
+    mkEnableOption "bat, a cat(1) clone with wings"
     // {
       default = true;
     };

@@ -16,8 +16,8 @@
   inherit (lib.TM) get-secret-file;
 in {
   options.TM.server.services.minecraft.backup = {
-    enable = mkEnableOption "Enable backups";
-    everything = mkEnableOption "Backup Everything" // {default = true;};
+    enable = mkEnableOption "restic backups of the server to B2, every 4 hours";
+    everything = mkEnableOption "backing up the whole server directory instead of only the worlds" // {default = true;};
     pruneOpts = mkOption {
       # Restrict retention flags to preserve the host and tag filters.
       type = types.listOf (types.strMatching "--keep-(last|hourly|daily|weekly|monthly|yearly)=[1-9][0-9]*");

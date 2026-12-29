@@ -8,8 +8,8 @@
   inherit (lib) mkEnableOption mkIf;
 in {
   options.TM.server.hosts.linode = {
-    enable = mkEnableOption "Enable settings specific to linode";
-    longview.enable = mkEnableOption "Enable Linode Longview";
+    enable = mkEnableOption "settings specific to Linode";
+    longview.enable = mkEnableOption "Linode Longview monitoring";
   };
 
   # Configuration based on https://www.linode.com/docs/guides/install-nixos-on-linode

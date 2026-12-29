@@ -8,7 +8,7 @@
 in {
   options.TM.airplay = {
     client = {
-      enable = mkEnableOption "Allow system to cast to airplay servers";
+      enable = mkEnableOption "casting audio to airplay servers";
       latency = mkOption {
         default = null;
         description = "Adjust raop latency if there is dropouts (EX: 500)";

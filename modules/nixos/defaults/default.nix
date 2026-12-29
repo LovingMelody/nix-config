@@ -24,7 +24,7 @@ in
     imports = [(TM.get-shared-module "defaults")];
     # replaces nixos-hardware common cpu/pc profiles
     options.TM.defaults.hardwareTuning = {
-      enable = lib.mkEnableOption "hardware tuning based on the facter report" // {default = true;};
+      enable = lib.mkEnableOption "hardware tuning based on the facter report, does nothing without one" // {default = true;};
       amdPstate = lib.mkEnableOption "amd_pstate=active on Zen 3+ CPUs" // {default = true;};
     };
     config =

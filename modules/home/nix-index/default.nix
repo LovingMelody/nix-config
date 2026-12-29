@@ -7,7 +7,7 @@
   inherit (lib) mkEnableOption mkIf;
 in {
   options.TM.programs.nix-index.enable =
-    mkEnableOption "A files database for nixpkgs"
+    mkEnableOption "nix-index, a files database for nixpkgs (used by comma)"
     // {
       default = true;
     };

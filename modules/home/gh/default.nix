@@ -7,7 +7,7 @@
   inherit (lib) mkEnableOption mkIf;
 in {
   options.TM.programs.gh.enable =
-    mkEnableOption "GitHub CLI tool"
+    mkEnableOption "the GitHub CLI"
     // {
       default = true;
     };

@@ -19,7 +19,7 @@ in {
     (import (TM.get-shared-module "styles") {inherit osConfig;})
   ];
   options.TM.styles.followOS =
-    mkEnableOption "Follow OS Styling"
+    mkEnableOption "following the styling of the NixOS config"
     // {
       default = true;
     };

@@ -9,7 +9,7 @@
 in {
   options.TM.impermanence = {
     enable =
-      mkEnableOption "Impermanence"
+      mkEnableOption "impermanence, does nothing yet (the NixOS module handles melody's files)"
       // {
         default = fromOS ["impermanence" "enable"] false;
       };

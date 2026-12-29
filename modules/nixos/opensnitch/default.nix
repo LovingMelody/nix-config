@@ -14,7 +14,7 @@
     ;
 in {
   options.TM.security.opensnitch = {
-    enable = mkEnableOption "Enable opensnitch";
+    enable = mkEnableOption "the OpenSnitch application firewall";
   };
 
   config = mkIf cfg.enable {

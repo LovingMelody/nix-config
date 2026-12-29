@@ -21,7 +21,7 @@
   isHM = lib.hasAttrByPath ["home" "username"] config;
 in {
   # Defaults to true
-  options.TM.defaults.enable = mkEnableOption "Enable base defaults" // {default = true;};
+  options.TM.defaults.enable = mkEnableOption "the base defaults" // {default = true;};
 
   config = mkIf cfg.enable (mkMerge [
     {

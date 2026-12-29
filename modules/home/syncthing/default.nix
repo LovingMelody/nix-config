@@ -7,7 +7,7 @@
   cfg = config.TM.services.syncthing;
 in {
   options.TM.services.syncthing = {
-    enable = mkEnableOption "Enable File sync" // {default = true;};
+    enable = mkEnableOption "file sync with syncthing" // {default = true;};
   };
   config = mkIf cfg.enable {
     services.syncthing = {

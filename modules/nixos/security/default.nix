@@ -17,26 +17,22 @@
 in {
   options.TM.security = {
     enable =
-      mkEnableOption "Enable security defaults"
+      mkEnableOption "security defaults (sudo-rs, firewall, sysctls & kernel params)"
       // {
         default = true;
       };
     enableTPM =
-      mkEnableOption "Enable TPM"
+      mkEnableOption "TPM2 support"
       // {
         default = false;
       };
     enableSecureBoot =
-      mkEnableOption "Enable Secure Boot"
+      mkEnableOption "Secure Boot, through limine or lanzaboote"
       // {
         default = false;
       };
     performanceKernel =
-      mkEnableOption ''
-        Drop costly hardening kernel params for better gaming/allocation performance
-        Examples:
-        init_on_alloc/init_on_free, strict IOMMU invalidation and forced isolation
-      ''
+      mkEnableOption "dropping costly hardening kernel params (init_on_alloc, init_on_free, strict IOMMU invalidation & forced isolation) for better gaming/allocation performance"
       // {
         default = config.TM.gaming.enable;
         defaultText = lib.literalExpression "config.TM.gaming.enable";

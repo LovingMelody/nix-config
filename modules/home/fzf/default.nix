@@ -7,7 +7,7 @@
   inherit (lib) mkEnableOption mkIf;
 in {
   options.TM.programs.fzf.enable =
-    mkEnableOption "A command-line fuzzy finder written in Go"
+    mkEnableOption "fzf, a command-line fuzzy finder"
     // {
       default = true;
     };

@@ -8,7 +8,7 @@
   inherit (lib) mkDefault mkEnableOption mkIf;
 in {
   options.TM.desktop.gnome = {
-    enable = mkEnableOption "Gnome desktop environment";
+    enable = mkEnableOption "the Gnome desktop environment";
   };
 
   config = mkIf cfg.enable {

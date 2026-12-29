@@ -7,7 +7,7 @@
   cfg = config.TM.users;
   inherit (lib) mkIf mkEnableOption;
 in {
-  options.TM.users.enable = mkEnableOption "User defaults - Opt out" // {default = true;};
+  options.TM.users.enable = mkEnableOption "the default users (root, melody & builder) and their groups" // {default = true;};
   imports = [
     "${self}/modules/nixos/users/perUser/root"
     "${self}/modules/nixos/users/perUser/melody"

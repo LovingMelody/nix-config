@@ -15,8 +15,8 @@
 in {
   options.TM.services.ai = {
     ollama = {
-      enable = mkEnableOption "Enable Ollama";
-      openFirewall = mkEnableOption "Open Firewall";
+      enable = mkEnableOption "Ollama";
+      openFirewall = mkEnableOption "opening the firewall for Ollama";
       port = mkOption {
         type = types.int;
         default = 11434;
@@ -38,8 +38,8 @@ in {
       };
     };
     open-webui = {
-      enable = mkEnableOption "Enable Open Web UI";
-      openFirewall = mkEnableOption "Open firewall";
+      enable = mkEnableOption "Open WebUI";
+      openFirewall = mkEnableOption "opening the firewall for Open WebUI";
       port = mkOption {
         type = types.int;
         default = 25398;

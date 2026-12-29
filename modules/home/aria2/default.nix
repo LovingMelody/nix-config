@@ -7,7 +7,7 @@
   inherit (lib) mkEnableOption mkIf;
 in {
   options.TM.programs.aria2.enable =
-    mkEnableOption "Aria2 downloader"
+    mkEnableOption "the aria2 downloader"
     // {
       default = true;
     };

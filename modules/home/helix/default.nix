@@ -8,7 +8,7 @@
   inherit (lib) mkEnableOption mkIf;
 in {
   options.TM.programs.helix.enable =
-    mkEnableOption "helix editor"
+    mkEnableOption "the helix editor"
     // {
       default = true;
     };

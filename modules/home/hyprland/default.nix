@@ -30,7 +30,7 @@ in {
       // {
         default = fromOS ["desktop" "hyprland" "enable"] false;
       };
-    enableHDR = mkEnableOption "Enable HDR" // {default = config.TM.hasHDRDisplay;};
+    enableHDR = mkEnableOption "HDR in Hyprland" // {default = config.TM.hasHDRDisplay;};
     extraAutoStart = mkOption {
       type = types.listOf types.str;
       default = fromOS ["desktop" "hyprland" "extraAutoStart"] [];

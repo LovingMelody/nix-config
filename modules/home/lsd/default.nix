@@ -7,7 +7,7 @@
   inherit (lib) mkEnableOption mkIf;
 in {
   options.TM.programs.lsd.enable =
-    mkEnableOption "The next gen ls command"
+    mkEnableOption "lsd, the next gen ls command"
     // {
       default = true;
     };

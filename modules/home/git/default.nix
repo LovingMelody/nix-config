@@ -8,7 +8,7 @@
   inherit (lib) mkEnableOption mkIf;
 in {
   options.TM.programs.git.enable =
-    mkEnableOption "Distributed version control system"
+    mkEnableOption "git"
     // {
       default = true;
     };

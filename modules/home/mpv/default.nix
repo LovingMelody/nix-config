@@ -8,7 +8,7 @@
   inherit (lib) mkEnableOption mkForce mkIf;
 in {
   options.TM.programs.mpv.enable =
-    mkEnableOption "General-purpose media player, fork of MPlayer and mplayer2";
+    mkEnableOption "mpv";
   config = mkIf cfg.enable {
     programs.mpv = {
       enable = true;

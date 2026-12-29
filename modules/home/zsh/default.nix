@@ -9,7 +9,7 @@
   inherit (lib) mkEnableOption mkIf;
 in {
   options.TM.shells.zsh.enable =
-    mkEnableOption "The Z shell"
+    mkEnableOption "zsh"
     // {
       default = true;
     };

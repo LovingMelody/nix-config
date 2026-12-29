@@ -8,7 +8,7 @@
   inherit (lib) mkEnableOption mkIf;
 in {
   options.TM.streaming = {
-    enable = mkEnableOption "Enable streaming specific kernel modules & install OBS";
+    enable = mkEnableOption "OBS, its virtual camera & the ALSA loopback module";
   };
 
   config = mkIf cfg.enable {

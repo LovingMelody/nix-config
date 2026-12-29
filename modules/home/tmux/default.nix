@@ -8,7 +8,7 @@
   inherit (lib) mkEnableOption mkIf;
 in {
   options.TM.programs.tmux.enable =
-    mkEnableOption "Terminal multiplexer"
+    mkEnableOption "tmux"
     // {
       default = true;
     };

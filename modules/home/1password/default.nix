@@ -16,16 +16,16 @@
 in {
   options.TM.programs._1password = {
     enable =
-      mkEnableOption "Enable 1password"
+      mkEnableOption "1Password"
       // {
         default = osConfig.TM.programs._1password.enable or false;
       };
     sshAgent =
-      mkEnableOption "SSH Integration"
+      mkEnableOption "the 1Password SSH agent"
       // {
         default = cfg.enable && config.TM.isGui && config.home.username != "root";
       };
-    gpgSign.enable = mkEnableOption "Enable GPG Signing" // {default = cfg.sshAgent;};
+    gpgSign.enable = mkEnableOption "signing git commits with the 1Password SSH key" // {default = cfg.sshAgent;};
   };
 
   config = mkIf cfg.enable {

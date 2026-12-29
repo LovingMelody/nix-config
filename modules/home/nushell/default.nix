@@ -7,7 +7,7 @@
   inherit (lib) mkEnableOption mkIf;
 in {
   options.TM.shells.nushell.enable =
-    mkEnableOption "A modern shell written in Rust"
+    mkEnableOption "nushell"
     // {
       default = true;
     };

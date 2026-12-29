@@ -11,8 +11,8 @@
     ;
 in {
   options.TM.sound = {
-    enable = mkEnableOption "Enable sound";
-    support32Bit = mkEnableOption "Enable 32 bit support" // {default = true;};
+    enable = mkEnableOption "sound through pipewire";
+    support32Bit = mkEnableOption "sound for 32 bit applications" // {default = true;};
   };
 
   config = mkIf cfg.enable {

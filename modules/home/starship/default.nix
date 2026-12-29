@@ -7,7 +7,7 @@
   inherit (lib) mkEnableOption mkIf;
 in {
   options.TM.programs.starship.enable =
-    mkEnableOption "A minimal, blazing fast, and extremely customizable prompt for any shell"
+    mkEnableOption "the starship prompt"
     // {
       default = true;
     };

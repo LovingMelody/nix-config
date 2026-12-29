@@ -9,7 +9,7 @@
   inherit (lib) mkEnableOption mkIf;
 in {
   options.TM.shells.bash.enable =
-    mkEnableOption "GNU Bourne-Again Shell, the de facto standard shell on Linux"
+    mkEnableOption "bash"
     // {
       default = true;
     };

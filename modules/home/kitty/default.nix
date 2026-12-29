@@ -7,7 +7,7 @@
   inherit (lib) mkEnableOption mkIf;
 in {
   options.TM.programs.kitty.enable =
-    mkEnableOption "A modern, hackable, featureful, OpenGL based terminal emulator";
+    mkEnableOption "the kitty terminal";
 
   config = mkIf cfg.enable {
     programs.kitty = {

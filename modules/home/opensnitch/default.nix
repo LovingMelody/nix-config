@@ -9,7 +9,7 @@
 in {
   options.TM.security.opensnitch = {
     enable =
-      mkEnableOption "Enable opensnitch"
+      mkEnableOption "the OpenSnitch UI"
       // {
         default = osConfig.TM.security.opensnitch.enable or false;
       };

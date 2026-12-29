@@ -9,7 +9,7 @@
 in {
   # This is just lets you enable spotify globally
   options.TM.programs.spotify.enable =
-    mkEnableOption "Spotify"
+    mkEnableOption "Spotify for every user"
     // {
       default = false;
     };
