@@ -37,6 +37,12 @@ in {
 
   config = let
     key = "Networking/TailScale/AuthKey";
+    flags =
+      [
+        "--accept-dns=false"
+        "--ssh=${boolToString cfg.manageSSH}"
+      ]
+      ++ optional cfg.userManaged.enable "--operator=${cfg.userManaged.user}";
   in
     mkIf cfg.enable (mkMerge [
       {
@@ -53,12 +59,9 @@ in {
         services = {
           tailscale = {
             enable = true;
-            extraSetFlags =
-              [
-                "--accept-dns=false"
-                "--ssh=${boolToString cfg.manageSSH}"
-              ]
-              ++ optional cfg.userManaged.enable "--operator=${cfg.userManaged.user}";
+            extraSetFlags = flags;
+            # Reauthentication requires all non-default settings.
+            extraUpFlags = flags;
             useRoutingFeatures = mkDefault "both";
           };
           resolved = {
