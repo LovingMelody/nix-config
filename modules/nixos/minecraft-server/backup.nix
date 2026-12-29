@@ -162,8 +162,12 @@ in {
               test_readable ${config.sops.secrets."Minecraft/backup/b2/keyID".path}
               test_readable ${config.sops.secrets."Minecraft/backup/b2/applicationKey".path}
 
+              # Creating a regular file here would block socket activation.
               function rcon {
-                echo "$1" >> '${stdinFifo}'
+                if ! printf '%s\n' "$1" | timeout 10 dd of='${stdinFifo}' conv=nocreat,notrunc status=none; then
+                  echo "Could not write to the server console (has the server stopped?)" >&2
+                  return 1
+                fi
               }
 
               function restic_repo {
@@ -245,10 +249,10 @@ in {
               function finish {
                 status=$?
                 if [ "$saving_off" -eq 1 ]; then
-                  rcon 'save-on'
+                  rcon 'save-on' || true
                 fi
                 if [ "$status" -ne 0 ]; then
-                  rcon 'say §c§lERROR: §r§cWorld backup failed'
+                  rcon 'say §c§lERROR: §r§cWorld backup failed' || true
                 fi
               }
               trap finish EXIT
