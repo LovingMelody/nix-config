@@ -23,6 +23,7 @@ Every directory in `./systems` becomes a `nixosConfigurations` entry
 
 | Path         | Desc.                                                            |
 | ------------ | ---------------------------------------------------------------- |
+| `./checks`   | Extra flake checks                                               |
 | `./homes`    | Per user & host home-manager config (`user@host`)                |
 | `./keys`     | SSH public keys                                                  |
 | `./lib`      | Helpers, available as `lib.TM`                                   |

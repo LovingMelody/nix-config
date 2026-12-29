@@ -50,6 +50,7 @@
       (builtins.mapAttrs (_n: v: v.config.build.check self) treefmtEval)
       // {
         x86_64-linux = {
+          module-docs = (defineNixpkgs "x86_64-linux").callPackage ./checks/module-docs.nix {};
           Rotom = self.nixosConfigurations.Rotom.config.system.build.toplevel;
           Snow = self.nixosConfigurations.Snow.config.system.build.toplevel;
           Vulpix = self.nixosConfigurations.Vulpix.config.system.build.toplevel;

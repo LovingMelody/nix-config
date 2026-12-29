@@ -9,3 +9,6 @@
 Every directory in `./nixos` & `./home` is loaded on every host, options live
 under `TM`. The ones in `./shared` are imported by the module of the same name
 in `./nixos` and/or `./home`
+
+A new module needs a row in the README next to it, the `module-docs` check fails
+without one.
