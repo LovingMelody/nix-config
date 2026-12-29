@@ -7,6 +7,7 @@
   cfg = config.TM.networking.tailscale;
   inherit
     (lib)
+    boolToString
     mkDefault
     mkOption
     mkEnableOption
@@ -51,8 +52,12 @@ in {
         services = {
           tailscale = {
             enable = true;
-            extraUpFlags = optional cfg.manageSSH "--ssh";
-            extraSetFlags = ["--accept-dns=false"] ++ optional cfg.userManaged.enable "--operator=${cfg.userManaged.user}";
+            extraSetFlags =
+              [
+                "--accept-dns=false"
+                "--ssh=${boolToString cfg.manageSSH}"
+              ]
+              ++ optional cfg.userManaged.enable "--operator=${cfg.userManaged.user}";
             useRoutingFeatures = mkDefault "both";
           };
           resolved = {
