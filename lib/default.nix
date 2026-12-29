@@ -133,12 +133,12 @@ in rec {
     );
   # Applies a lut to an image
   # pkgs - this should be the nixpkgs package set
-  # palette - list of hex codes for lutgen to work with (base16 / base24)
+  # palette - attrset of hex codes for lutgen to work with (base16 / base24)
   # img: The image to be modified
   # This returns a new DRV with the modified image
   # IMPORTANT: This does not remove the original image from the nix store.
   #    This means that you are doubling the space taken by the image with this function
-  # lutgen: pkgs ListOf[Strings] drv -> drv
+  # lutgen: pkgs -> AttrsOf[Strings] -> drv -> drv
   lutgen = pkgs: palette: img: let
     colors = lib.strings.concatStringsSep " " (lib.attrValues palette);
     baseName = builtins.baseNameOf img;

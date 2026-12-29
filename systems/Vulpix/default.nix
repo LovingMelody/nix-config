@@ -9,7 +9,6 @@ in {
   # AMD :    pci-0000:04:00.0-card
   # NVIDIA : pci-0000:01:00.0-card
   imports = [./hardware-configuration-extended.nix];
-  # Use lix
   TM = {
     pokemon = {
       name = "Vulpix";
@@ -23,7 +22,7 @@ in {
     };
     virt.enable = true;
     autoUpgrade.enable = true;
-    # ZFS Cannot safely be suspended & hibernate.
+    # ZFS can't safely hibernate
     # Making it not suitable for laptops
     zfs.enable = false;
     users.enable = true;

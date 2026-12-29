@@ -16,7 +16,6 @@ in {
   };
 
   config = mkIf cfg.enable {
-    # # Enable Easy Effects
     services.easyeffects = {
       enable = mkDefault (pkgs.stdenv.hostPlatform.isLinux && config.TM.isGui);
       extraPresets = {

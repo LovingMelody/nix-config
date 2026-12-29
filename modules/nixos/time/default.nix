@@ -37,10 +37,10 @@ in {
       inherit (cfg) timeZone;
       hardwareClockInLocalTime = !cfg.hwclock;
     };
-    # Only Enable if timezone is null - timezoned wont work if timezone is defined
     services = {
       timesyncd.enable = mkDefault false;
       ntpd-rs.enable = mkDefault (!config.boot.isContainer);
+      # On when a timezone is set, so GUI hosts by default
       geoclue2.enable = config.time.timeZone != null;
     };
   };

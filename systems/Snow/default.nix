@@ -234,7 +234,6 @@ in {
       })
     ];
   };
-  # Disable autosleep
   programs = {
     rsi-launcher.preCommands = ''
       export DXVK_NVAPI_SET_NGX_DEBUG_OPTIONS="DLSSIndicator=1,DLSSGIndicator=1"

@@ -13,7 +13,6 @@ in {
     nixos-hardware.nixosModules.common-gpu-intel-disable
     nixos-hardware.nixosModules.common-pc-ssd
   ];
-  # Use the systemd-boot EFI boot loader.
   boot = {
     loader = {
       systemd-boot = {

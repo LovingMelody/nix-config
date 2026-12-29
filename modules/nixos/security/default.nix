@@ -56,10 +56,10 @@ in {
         kernel.sysctl = {
           "dev.tty.ldisc_autoload" = 0; # Restricts loading TTY line disciplines to CAP_SYS_MODULE
           "fs.protected_fifos" = 2; # Prevent creating files in potential attacker controlled environment
-          "fs.protected_hardlinks" = 1; # Only allows symlinks to be followed when outside of a world readable sticky directory
+          "fs.protected_hardlinks" = 1; # Only allows hardlinks to files the user owns or can read & write
           "fs.protected_regular" = 2; # Prevent creating files in potential attacker controlled environment
-          "fs.protected_symlinks" = 1; # Only allows symlinks to be followed when outside of a world readable sticky directory
-          "fs.suid_dumpable" = 0; # Prevents process to dump their suid
+          "fs.protected_symlinks" = 1; # In world writable sticky directories (/tmp) only follow symlinks owned by the user or the directory's owner
+          "fs.suid_dumpable" = 0; # No core dumps from setuid processes
           "kernel.dmesg_restrict" = 1; # Prevents dmsg leaking sensitive info
           "kernel.kexec_load_disabled" = 1; # Prevents system call from allowing another kernel during runtime
           "kernel.kptr_restrict" = 2; # can be set to 1 to only hide kernel pointers
@@ -68,7 +68,7 @@ in {
           "kernel.sysrq" = 0; # Magic SysRq key not needed - potential security concern.
           # "kernel.unprivileged_userns_clone" = 0; # Reduces privilege escalation exploits but may break things
           # "kernel.unprivileged_bpf_disabled" = 1; # https://www.suse.com/support/kb/doc/?id=000020545
-          "kernel.core_pattern" = "|/bin/false"; # Pretty sure this is the systemd default anyways
+          "kernel.core_pattern" = "|/bin/false"; # Drops core dumps, this overrides systemd-coredump so coredumpctl stays empty
           # "kernel.yama.ptrace_scope" = 3; # Restrict ptrace
           # "kernel.io_uring_disabled" = 2; # Might be needed for proxmux but exploitable and disabled on Android+ChromeOS
           "kernel.randomize_va_space" = 2; # I think this is the default anyways
@@ -85,10 +85,10 @@ in {
           "net.ipv4.conf.all.secure_redirects" = 0; # Refuse ICMP redirects (MITM Mitigation)
           "net.ipv4.conf.all.send_redirects" = 0; # Don't send ICMP redirects (router things)
           "net.ipv4.conf.default.accept_redirects" = 0; # Refuse ICMP redirects (MITM Mitigation)
-          "net.ipv4.conf.default.rp_filter" = 1; # Reverse paath filter prevent IP spoofing
+          "net.ipv4.conf.default.rp_filter" = 1; # Reverse path filter prevent IP spoofing
           "net.ipv4.conf.default.secure_redirects" = 0; # Refuse ICMP redirects (MITM Mitigation)
           "net.ipv4.conf.default.send_redirects" = 0; # Don't ICMP redirects (router things)
-          "net.ipv4.icmp_echo_ignore_all" = 1; # Prevents smurf attacks
+          "net.ipv4.icmp_echo_ignore_all" = 1; # Don't answer pings, also prevents smurf attacks
           "net.ipv4.icmp_ignore_bogus_error_responses" = 1; # Log cleanup
           "net.ipv4.tcp_congestion_control" = "bbr"; # Bufferbloat :D
           "net.ipv4.tcp_fastopen" = 3; # Enable fast open - reduce network latency
@@ -102,8 +102,8 @@ in {
           "net.ipv6.conf.default.accept_redirects" = 0; # Refuse ICMP redirects (MITM Mitigation)
           "vm.mmap_rnd_bits" = 32; # Increase entropy for mmap ASLR
           "vm.mmap_rnd_compat_bits" = 16; # Increase entropy for mmap ASLR
-          "vm.swappiness" = mkDefault 1; # VM swap only when necessary
-          "vm.unprivileged_userfaultfd" = 0; # Restrict userdefaultfd to CAP_SYS_PTRACE to prevent use after free flaws
+          "vm.swappiness" = mkDefault 1; # Swap only when necessary, TM.zram overrides this
+          "vm.unprivileged_userfaultfd" = 0; # Restrict userfaultfd to CAP_SYS_PTRACE to prevent use after free flaws
         };
         kernelModules = ["tcp_bbr"];
         kernelParams =

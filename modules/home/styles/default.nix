@@ -34,7 +34,7 @@ in {
     fonts.fontconfig.enable = mkOverride 99 config.TM.isGui;
     catppuccin = {
       cursors.enable = false;
-      kvantum.enable = config.TM.isGui; # Use stylix theme
+      kvantum.enable = config.TM.isGui; # stylix's qt target is off below
       vivaldi.enable = config.programs.vivaldi.enable;
       wezterm.apply = true;
     };

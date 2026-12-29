@@ -47,10 +47,9 @@ in {
       hybrid-sleep.enable = mkForce false;
     };
     /*
-    ZFS is for some reason pushing me to use the RT kernel, which I do not want
-    ZFS Kernel may unexpectedly degrade in version due to ZFS not updating before the "latest" kernel is dropped (if not lts)
-    We will just use LTS instead of using `config.boot.zfs.package.latestCompatibleLinuxPackages`
-    This shouldn't cause anything to break...
+    Newest kernel this ZFS supports, skips RT kernels & lib.TM.blacklistedKernelVersions
+    `latestCompatibleLinuxPackages` is deprecated & just points at the default kernel
+    The version can go down when a non-LTS kernel is dropped before ZFS supports the next one
     */
     boot.kernelPackages = mkForce (lib.TM.latestZFSKernel pkgs config.boot.zfs.package);
   };

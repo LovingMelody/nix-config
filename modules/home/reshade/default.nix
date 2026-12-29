@@ -47,7 +47,5 @@ in {
         })
         cfg.shaders
       ));
-
-    # TODO: Take an array of attrs ({ name = str; source=package;}), put them .ReShade/shaders/{name}
   };
 }

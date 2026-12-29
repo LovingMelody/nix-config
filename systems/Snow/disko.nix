@@ -57,7 +57,7 @@ in {
             content = {
               type = "swap";
               randomEncryption = true;
-              resumeDevice = true; # resume from hibernation from this device
+              resumeDevice = true; # Can't resume with random encryption, ZFS turns hibernation off anyway
             };
           };
         };
