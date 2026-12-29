@@ -123,10 +123,32 @@ in {
           };
           script =
             ''
-              if ! systemctl is-active --quiet ${serverService}; then
-                echo "${serverService} is not running, skipping backup"
-                exit 0
-              fi
+              # Detect restarts even when ActiveState returns to its original value.
+              function lifecycle {
+                systemctl show --property=ActiveState,InvocationID,NRestarts,StateChangeTimestampMonotonic ${serverService}
+              }
+
+              function read_state {
+                before=$(lifecycle)
+                state=""
+                while IFS='=' read -r key value; do
+                  if [ "$key" = ActiveState ]; then
+                    state=$value
+                  fi
+                done <<<"$before"
+                case "$state" in
+                  active | inactive | failed) ;;
+                  "")
+                    echo "Could not read the state of ${serverService} from systemd" >&2
+                    exit 1
+                    ;;
+                  *)
+                    echo "${serverService} is $state, skipping backup"
+                    exit 0
+                    ;;
+                esac
+              }
+              read_state
 
               function test_readable {
                 if [[ ! -r "$1" ]]; then
@@ -155,8 +177,10 @@ in {
 
               host=$(< /proc/sys/kernel/hostname)
 
+              backup_flags=()
+
               function backup {
-                restic_repo backup --tag ${backupTag} "$1"
+                restic_repo backup --tag ${backupTag} "''${backup_flags[@]}" "$1"
               }
             ''
             + pruneFunction
@@ -197,6 +221,17 @@ in {
               ''
             )
             + ''
+
+              if [ "$state" != active ]; then
+                backup_flags=(--skip-if-unchanged)
+                do_backup
+
+                if [ "$(lifecycle)" != "$before" ]; then
+                  echo "${serverService} was started during the upload; a snapshot just made may be inconsistent" >&2
+                  exit 1
+                fi
+                exit 0
+              fi
 
               rcon 'say §c§lWARNING: §r§cWorld backup in 10 minutes'
               sleep 5m
