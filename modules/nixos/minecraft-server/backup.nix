@@ -242,6 +242,8 @@ in {
             )
             + ''
 
+              # Tagging requires an exclusive lock. Clear stale locks after a crash.
+              restic_repo unlock
               mark_leftovers_suspect
 
               read_state
