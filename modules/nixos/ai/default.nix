@@ -20,7 +20,7 @@ in {
       port = mkOption {
         type = types.int;
         default = 11434;
-        description = "Port ollama listen's on";
+        description = "Port ollama listens on";
       };
       host = mkOption {
         type = types.str;
@@ -29,7 +29,7 @@ in {
       };
       models = mkOption {
         type = types.listOf types.str;
-        description = "List of models to load";
+        description = "Models to download when ollama starts";
         default = [
           "deepseek-r1"
           "phi4"

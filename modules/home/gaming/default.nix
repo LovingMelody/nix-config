@@ -52,7 +52,7 @@ in {
       paths = mkOption {
         type = lib.types.attrsOf lib.types.str;
         default = {default = "${config.home.homeDirectory}/.wine";};
-        description = "Paths to prepare for gaming, defaults to $HOME/.wine";
+        description = "Wine prefixes to prepare (name -> path), each gets an update-wine-prefix-<name> user service";
       };
     };
   };

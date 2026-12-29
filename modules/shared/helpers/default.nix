@@ -24,11 +24,11 @@ in {
       # null = normal system build; image builds set e.g. "iso", "sd-aarch64".
       type = types.nullOr types.str;
       default = fromOS ["imageFormat"] null;
-      description = "Image format being built, if any. Replaces the old `format` module arg.";
+      description = "Image format being built, if any. Replaces the old `format` module arg, nothing reads this yet";
     };
     knowsHiddenMove = mkEnableTarget "the shared secrets (binary cache, WiFi, font & Tailscale key). The host's key has to be in .sops.yaml" ["knowsHiddenMove"];
     libExtra = mkOption {
-      description = "Libs from TM that are required to be loaded in with the config";
+      description = "Helpers that need the config, the rest is in lib.TM";
       type = types.attrs;
       default = fromOS ["libExtra"] {
         inherit mkDisableTarget mkEnableTarget fromOS;
@@ -41,7 +41,7 @@ in {
     };
     pokemon = {
       name = mkOption {
-        description = "Name of the pokemon";
+        description = "Pokemon of the host, shown by fastfetch";
         type = types.nullOr types.str;
         default =
           fromOS [
@@ -51,7 +51,7 @@ in {
           null;
       };
       pokedex = mkOption {
-        description = "Pokedex number for the system";
+        description = "Pokedex number of the host's pokemon";
         type = types.nullOr types.int;
         default =
           fromOS [
@@ -61,7 +61,7 @@ in {
           null;
       };
       variant = mkOption {
-        description = "Variant of the pokemon";
+        description = "Variant of the pokemon (EX: Alolan)";
         type = types.nullOr types.str;
         default =
           fromOS [

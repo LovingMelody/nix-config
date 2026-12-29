@@ -35,24 +35,24 @@ in {
     dataDir = mkOption {
       type = types.str;
       default = "/var/lib/TM/minecraft";
-      description = "Directory to store Minecraft data in";
+      description = "Not used, the server lives in services.minecraft-servers.dataDir/melody";
     };
     rcon = {
       port = mkOption {
         type = types.int;
         default = 51339;
-        description = "Port for RCON";
+        description = "Not used, RCON is disabled & the console goes through systemd's socket";
       };
     };
     image = mkOption {
       type = types.str;
       default = "itzg/minecraft-server:java17-alpine";
-      description = "Docker image to use for the Minecraft server";
+      description = "Not used, the server no longer runs in docker";
     };
     worldName = mkOption {
       type = types.str;
       default = "world";
-      description = "Name of the world to use";
+      description = "Name of the world to use, also the directory it's in";
     };
     serverProperties = mkOption {
       type = types.attrsOf (types.oneOf [types.bool types.int types.str]);

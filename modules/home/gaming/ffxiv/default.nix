@@ -88,13 +88,13 @@ in {
       defaultPreset = mkOption {
         type = types.str;
         default = "ipsuShade/g2. ipsusuGameplay (FPS and Quality)/ipsusuGameplay - Pastel.ini";
-        description = "Path to Gposingway preset";
+        description = "Preset to start with, relative to the game's reshade-presets directory";
       };
 
       screenshotPath = mkOption {
         type = types.str;
         default = "${config.home.homeDirectory}/Pictures/FinalFantasyXIV";
-        description = "Path to FFXIV screenshots";
+        description = "Where ReShade saves screenshots";
       };
       package = mkOption {
         type = types.package;
@@ -109,7 +109,7 @@ in {
       extraTexturePaths = mkOption {
         type = types.listOf types.path;
         default = [];
-        description = "Extra textures";
+        description = "Extra texture paths";
       };
       reshadeConfig = let
         defaultIni = import "${self}/modules/home/gaming/ffxiv/reshadeconfig.nix" {
@@ -124,7 +124,7 @@ in {
         mkOption {
           type = types.attrs;
           default = defaultIni;
-          description = "ReShade configuration";
+          description = "ReShade.ini settings, merged over the ReShade.ini in this module";
           example = defaultIni;
         };
     };

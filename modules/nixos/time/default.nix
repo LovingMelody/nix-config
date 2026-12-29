@@ -19,7 +19,7 @@ in {
     timeZone = mkOption {
       type = with types; nullOr str;
       default = optionalString config.TM.isGui "America/New_York";
-      description = "Timezone";
+      description = "Timezone, unset on hosts without a GUI by default";
       apply = str:
         if str == ""
         then null

@@ -11,7 +11,7 @@ in {
       enable = mkEnableOption "casting audio to airplay servers";
       latency = mkOption {
         default = null;
-        description = "Adjust raop latency if there is dropouts (EX: 500)";
+        description = "RAOP latency in ms, raise it if there are dropouts (EX: 500)";
       };
     };
   };

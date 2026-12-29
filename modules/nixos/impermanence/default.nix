@@ -25,7 +25,7 @@ in {
     enable = mkEnableOption "impermanence";
     rollbackCommand = mkOption {
       type = types.str;
-      description = "Command to remove all impermanent files";
+      description = "Command to remove all impermanent files. Not used yet, the service that runs it is commented out";
     };
     persistentDirectory = mkOption {
       type = types.str;

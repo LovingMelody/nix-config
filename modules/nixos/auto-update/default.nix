@@ -33,7 +33,7 @@ in {
     randomizedDelaySec = mkOption {
       type = types.str;
       default = "1h";
-      description = "Randomized delay for upgrades format must be {manpage}`systemd.time(7)`";
+      description = "Random delay added to each upgrade, format is {manpage}`systemd.time(7)`";
     };
     persistent = mkEnableOption "catching up on an upgrade missed while powered off" // {default = true;};
     flags = mkOption {

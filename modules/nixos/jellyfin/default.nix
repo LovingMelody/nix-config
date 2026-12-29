@@ -20,7 +20,7 @@ in {
     port = mkOption {
       type = types.int;
       default = 8096;
-      description = "Port to host Jellyfin on";
+      description = "Port to host Jellyfin on. Not used yet, Jellyfin stays on its own default";
     };
   };
 

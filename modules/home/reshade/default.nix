@@ -28,7 +28,7 @@ in {
           source = pkgs.gposingway;
         }
       ];
-      description = "List of shader files";
+      description = "Shaders to link into ~/.ReShade/shaders, a list of { name, source }";
     };
   };
 

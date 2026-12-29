@@ -38,7 +38,7 @@ in {
         "arch"
       ] "x86-64-v3";
       description = ''
-        Microarchitecture string for gcc -march.
+        Microarchitecture string for gcc -march, taken from the facter report if the host has one.
         Determine with: nix run nixpkgs#gcc -- -march=native -Q --help=target | grep march
       '';
     };

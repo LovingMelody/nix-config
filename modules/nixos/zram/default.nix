@@ -22,18 +22,18 @@ in {
     memoryPercent = mkOption {
       type = types.int;
       default = 90;
-      description = "zramSwap memory percent";
+      description = "Size of the zram device in percent of RAM, before compression";
     };
     priority = mkOption {
       type = types.int;
       default = 100;
-      description = "zram priority (higher than swap)";
+      description = "Swap priority of zram, higher is used first";
     };
     swappiness = mkOption {
       type = types.ints.between 0 200;
       default = 180;
       description = ''
-        vm.swappiness while zram is enabled. values >100 are recommended.
+        vm.swappiness while zram is enabled. Values >100 are recommended.
       '';
     };
     pageCluster = mkOption {

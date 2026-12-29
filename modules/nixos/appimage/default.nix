@@ -14,7 +14,7 @@ in {
       default = _pkgs: [];
     };
     package = mkOption {
-      description = "App image runner package";
+      description = "appimage-run package, extraPkgs gets added to it";
       default = pkgs.appimage-run;
       apply = p: p.override (o: {extraPkgs = pkgs: ((o.extraPkgs or (_: [])) pkgs) ++ (cfg.extraPkgs pkgs);});
     };

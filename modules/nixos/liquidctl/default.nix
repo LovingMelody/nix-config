@@ -23,7 +23,8 @@ in {
       type = types.attrsOf (types.attrsOf (types.listOf types.str));
       default = {};
       description = ''
-        Configuration for liquidctl service.
+        Commands to run for each device, the name is what liquidctl matches with -m.
+        Every device is initialized before the commands run.
       '';
       example = ''
         {

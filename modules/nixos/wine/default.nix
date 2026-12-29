@@ -15,7 +15,7 @@ in {
   options.TM.programs.wine = {
     binfmt = mkEnableOption "running windows executables directly with wine (binfmt)";
     package = mkOption {
-      description = "Wine Package to use";
+      description = "Wine package to use";
       default = pkgs.wine-astral;
     };
   };

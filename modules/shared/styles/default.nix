@@ -79,7 +79,7 @@ in {
       readOnly = true;
       description = "Colors of the active Catppuccin flavor (hex & rgb), for modules that theme things by hand";
     };
-    enable = mkDisableTarget "Enable Styling" ["styles" "enable"];
+    enable = mkDisableTarget "styling with stylix & catppuccin" ["styles" "enable"];
     flavor = mkOption {
       type = types.enum [
         "Latte"
@@ -125,7 +125,7 @@ in {
         else "dark";
       description = "The polarity of the theme";
     };
-    editImage = mkDisableTarget "Edit the image to match the theme by applying LUT" ["styles" "editImage"];
+    editImage = mkDisableTarget "recoloring the wallpaper to match the theme (LUT)" ["styles" "editImage"];
     fonts = {
       serif = {
         package = mkOption {

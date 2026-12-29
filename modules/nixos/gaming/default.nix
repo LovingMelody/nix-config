@@ -154,7 +154,7 @@ in {
     kernel = mkOption {
       type = types.raw;
       default = pkgs.linuxPackages_latest;
-      description = "Set kernel";
+      description = "Kernel package set to use, hosts with TM.zfs ignore this for the newest ZFS compatible kernel";
     };
     rsiLauncher = {
       enable =
