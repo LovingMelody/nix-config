@@ -299,7 +299,6 @@ in {
           lug-helper
           mangohud
           gargoyle
-          teamspeak6-client
           mumble
           umu-launcher
           faugus-launcher
