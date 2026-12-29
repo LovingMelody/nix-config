@@ -325,7 +325,7 @@ in {
               saving_off=0
               mark_verified
               trap - EXIT
-              rcon 'say §a§lSUCCESS: §r§aWorld backup complete!'
+              rcon 'say §a§lSUCCESS: §r§aWorld backup complete!' || true
 
               if ! prune; then
                 rcon 'say §e§lWARNING: §r§eWorld backup saved, but removing old backups failed'
