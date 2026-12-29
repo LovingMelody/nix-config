@@ -8,7 +8,6 @@
   cfg = config.TM.autoUpgrade;
   inherit
     (lib)
-    mdDoc
     mkEnableOption
     mkIf
     mkOption
@@ -32,7 +31,7 @@ in {
     randomizedDelaySec = mkOption {
       type = types.str;
       default = "1h";
-      description = mdDoc "Randomized delay for upgrades format must be {manpage}`systemd.time(7)`";
+      description = "Randomized delay for upgrades format must be {manpage}`systemd.time(7)`";
     };
     persistent = mkEnableOption "Enable persistent upgrades" // {default = true;};
     flags = mkOption {
@@ -45,7 +44,6 @@ in {
 
   config = mkIf cfg.enable {
     # Git is needed for the flake to be able to update itself
-    # TODO: This should be removed once flakes are stable
     environment.systemPackages = [pkgs.git];
     nix.settings.experimental-features = [
       "nix-command"
