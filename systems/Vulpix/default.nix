@@ -50,12 +50,12 @@ in {
       cachyPatches = false;
     };
     services.ai.ollama.enable = true;
-  };
-  stylix.fonts.sizes = {
-    terminal = mkForce 14;
-    desktop = mkForce 12;
-    applications = mkForce 12;
-    popups = mkForce 10;
+    styles.fonts.sizes = {
+      terminal = 14;
+      desktop = 12;
+      applications = 12;
+      popups = 10;
+    };
   };
   services = {
     desktopManager.cosmic.enable = false;
