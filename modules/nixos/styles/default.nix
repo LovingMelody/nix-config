@@ -48,7 +48,8 @@ in {
         enable = mkDefault config.TM.isGui;
       };
       fonts = {
-        fontDir.enable = config.TM.isGui;
+        # mkDefault as nixpkgs' flatpak module sets this too
+        fontDir.enable = mkDefault config.TM.isGui;
         packages = lib.optionals config.TM.isGui [
           config.stylix.fonts.monospace.package
           config.stylix.fonts.serif.package
