@@ -28,6 +28,7 @@ Options are relative to `TM`, so `programs.x` is `TM.programs.x`
 | ./nvidia           | `nvidia`                             | NVIDIA driver & an optional NVK boot entry                        |
 | ./opensnitch       | `security.opensnitch`                | Application firewall                                              |
 | ./package-versions | `current-system-packages`            | Lists installed packages in /etc                                  |
+| ./s3ql             | `services.s3ql`                      | Shared cloud filesystem (S3QL), mounted by hand                   |
 | ./secrets          | -                                    | sops defaults (shared)                                            |
 | ./security         | `security`                           | Hardening, TPM & secure boot                                      |
 | ./simd             | `simd`                               | CPU architecture used for builds (shared)                         |

@@ -121,6 +121,11 @@ in {
         "/etc/asusd/aura_19b6.ron"
       ];
     })
+    (mkIf config.TM.services.s3ql.enable {
+      environment.persistence.${cfg.persistentDirectory}.directories = [
+        (dir "/var/lib/s3ql" "root" "root" "u=rwx,g=,o=")
+      ];
+    })
     (mkIf config.services.mysql.enable {
       environment.persistence.${cfg.persistentDirectory}.directories = with config.services.mysql; [
         (dir dataDir user group "u=rwx,g=,o=")
