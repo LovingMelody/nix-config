@@ -7,7 +7,10 @@
   cfg = config.TM.programs.fastfetch;
   inherit (lib) mkEnableOption mkIf getExe;
   inherit (lib.strings) optionalString toLower;
-  pokemonValue = config.TM.pokemon.name or config.TM.pokemon.pokedex or null;
+  pokemonValue =
+    if config.TM.pokemon.name != null
+    then config.TM.pokemon.name
+    else lib.mapNullable toString config.TM.pokemon.pokedex;
   pokemonVariant =
     if (config.TM.pokemon.variant or null) != null
     then "--${toLower config.TM.pokemon.variant}"
