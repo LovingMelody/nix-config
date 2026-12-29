@@ -57,7 +57,7 @@ in {
           pkgs.inter
           pkgs.nerd-fonts.caskaydia-cove
           pkgs.nerd-fonts.caskaydia-mono
-          pkgs.nerd-fonts.open-dyslexic
+          pkgs.nerd-fonts.opendyslexic
           pkgs.nerd-fonts.symbols-only
           pkgs.noto-fonts-cjk-sans
           pkgs.noto-fonts-cjk-serif
