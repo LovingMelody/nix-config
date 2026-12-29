@@ -211,6 +211,11 @@ in {
               else ''
 
                 function do_backup {
+                  if [ ! -d ${overworld} ] && [ ! -d ${nether} ] && [ ! -d ${end} ]; then
+                    echo "None of the world directories exist under ${serverDir}, nothing to back up" >&2
+                    return 1
+                  fi
+
                   # Check if world folder exists run backup if it does warn if it doesnt
                   if [ ! -d ${overworld} ]; then
                   echo World folder does not exist
