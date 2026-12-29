@@ -59,8 +59,5 @@
 
   TM.simd.arch = "alderlake";
 
-  # nixpkgs.hostPlatform = {
-  #   system =  "x86_64-linux";
-  # };
   hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
 }
