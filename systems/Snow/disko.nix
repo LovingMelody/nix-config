@@ -9,9 +9,13 @@
   _secretFile ? "/.persistent/secret.key",
   ...
 }: let
+  devicePath = disk:
+    if builtins.substring 0 1 disk == "/"
+    then disk
+    else "/dev/${disk}";
   defineZfs = idx: {
     type = "disk";
-    device = "/dev/nvme${builtins.toString idx}n1";
+    device = devicePath (builtins.elemAt disks idx);
     content = {
       type = "gpt";
       partitions = {
@@ -34,7 +38,7 @@ in {
     g = defineZfs 3;
     z = {
       type = "disk";
-      device = "/dev/${b}";
+      device = devicePath b;
       content = {
         type = "gpt";
         partitions = {
