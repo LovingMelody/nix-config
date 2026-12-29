@@ -86,12 +86,12 @@ in
       else prev.r2modman;
 
     inherit
-      (nix-reshade.system.packages.${final.stdenv.hostPlatform.system})
+      (nix-reshade.packages.${final.stdenv.hostPlatform.system})
       reshade
       reshade-full
       reshade-shaders-full
       ;
-    reshade-max = nix-reshade.system.packages.${final.stdenv.hostPlatform.system}.complete;
+    reshade-max = nix-reshade.packages.${final.stdenv.hostPlatform.system}.complete;
     rpcs3 = prev.rpcs3.override {enableDiscordRpc = true;};
     catppuccin-base16 = final.callPackage "${self}/packages/catppuccin-base16" {inherit pins;};
     xivlauncher-rb = final.callPackage "${self}/packages/xivlauncher-rb" {inherit pins;};
