@@ -524,11 +524,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798578463,
-        "narHash": "sha256-IIiCfaPbVi7tteF3te8nI2qA1wC7DB9gngw35Y9kS0Q=",
+        "lastModified": 1798586004,
+        "narHash": "sha256-8HG3ZuwCs8bmKyUDJSHbdCnghMnU9QTgFTLb3bW02R4=",
         "owner": "LovingMelody",
         "repo": "nix-citizen",
-        "rev": "5c365385088dfb6a5ec60af2cf898a3dc517a0b2",
+        "rev": "2aa4e83b456a4105576eb216f721b56b5e24b70f",
         "type": "github"
       },
       "original": {
@@ -571,11 +571,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798526440,
-        "narHash": "sha256-F86kjn6ZP2rgQijOpze6Rh2Fp4q9Lu2SlbIBG7Wpao0=",
+        "lastModified": 1798609408,
+        "narHash": "sha256-LQoTgOehoXv861JHcll1hjajVYV6gXPDfE9JN1y2pPI=",
         "owner": "fufexan",
         "repo": "nix-gaming",
-        "rev": "c0b9a346f79e8fabe8fe595867ffee81b666db41",
+        "rev": "055d288d70dbb04f3de5a35159d8e529c7731bea",
         "type": "github"
       },
       "original": {
@@ -641,11 +641,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798526987,
-        "narHash": "sha256-f2pm9ZPRhLACP121PNC2YF4cwmlk/v0snZMuHQ2Yccc=",
+        "lastModified": 1798609985,
+        "narHash": "sha256-cxbVaKg325Bvr6MUXotKJIQc2Xd5cgBXbFI52YgW7Uw=",
         "owner": "Infinidoge",
         "repo": "nix-minecraft",
-        "rev": "34fdd8abca01d01df3d2049a95fce56f5e8821ef",
+        "rev": "2841ef7d6eef05773fb6c84953c8d8ea4ce450f1",
         "type": "github"
       },
       "original": {
